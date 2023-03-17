@@ -1,0 +1,278 @@
+package forms;
+import elements.*;
+import prg.A;
+import prg.FF;
+import prg.P;
+import prg.V;
+import prg.VMES;
+    
+public class e_taskp extends Formr {
+ private final String AL1="d_taskp_run";
+public e_taskp() {  
+    super("e_taskp","Текущее выполнение заданий по тех. операциям",400,200); 
+}
+    
+    @Override
+    public void LOAD_OBJ() { //вызывается из конструктора
+    //P.WRITE_INFO("Сообщение в инфопанели");        
+        B[32] = P.addobjB(this, "B32", "Выбрать текущее значение", "Занести значение текущей записи в поле ввода"); //добавляем кнопку выбора текущей записи и закрытия формы
+        B[32].setVisible(SPR); // если не справочник-выбора занчит не из поля ввода , значит невидимая
+//     B[0] =P.addobjB(this, "B0", "Распределить", "Ручное предварительное распределение заданий и бронирование оборудования"); 
+     B[0] =P.addobjB(this, "B0", "По тех.операциям задания", "Просмотре статусов операций по текущему заданию"); 
+     B[1] =P.addobjB(this, "B1", "Сервисные функции", "Дополнительные функции управления оборудованием"); 
+     B[2] =P.addobjB(this, "B2", "Перезапустить операцию", "Перезапустить текущую операцию для текущего  задания"); 
+     B[3] =P.addobjB(this, "B3", "Завершить операцию", "Программно завершить текущую операцию для текущего  задания"); 
+     B[4] =P.addobjB(this, "B4", "Исключить  задание", "Программно завершить выполнение текущего задания (статус ошибка 13)"); 
+     B[5] =P.addobjB(this, "B5", "Перезапустить задание", "Инициализация задания для нового запуска (статус 0)"); 
+     
+     CH[0] = P.addobjCH(this, "CH0", "Текущие задания");     //
+     
+     G[0] =P.addobjG(this,AL1,1,1,880, 500); 
+     B[0].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
+    // B[1].setEnabled(false);
+     B[2].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
+     B[3].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
+     B[4].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
+     B[5].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
+     
+    }
+    
+   @Override
+    public  void TABLEPROP(Gridr GRID) {//Свойства грида выполняется в P.addobjG
+     GRID.VIEWRECNO=0; //не показывать номер записи в первой колонке -0
+     GRID.RESTORECOL=1;//не восстанавливать размеры -0 
+     GRID.ALIAS = GRID.getName();     //ИМЯ ГРИДА И АЛИАС СОВПАДАЮТ 
+//   GRID.FREAD="d_taskp3gr_v_K";//форма корректуры
+     GRID.ENABLE_DEPLOY = false;  //вызов другой формы спецификации
+     GRID.HEADERH=70;
+     GRID.ENABLE_REFRESH=true; //разрешено включить автообновление
+     GRID.QUERY_MESS=false;
+    }
+   @Override
+    public  void PREV_INITCOLUMN(Gridr GRID) {//Формирование массива для таблицы шапки и колонок , если несколько то по имени таблицы
+         String C[]={"Номер задания ПФ","Код последней операции","Название операции","Код типа операции","Название типа операции","Статус выполнения","Ид. ячейки отправителя","Ид. ячейки получателя","Деталей на задании","Код ТО","Название ТО","Статус выполнения ТО","Стаутус ТО предварительной","Стсатус текущего задания","Время выполнения","Время начала"};
+         String F[]={"taskp","code_op","name_op","id_type_op","name_type_op","status_run_name","eq_source","eq_target","count_det","code_op_tr","name_op_tr","status_run_tr_name","status_run_tr","status_run","time_run","time1"};
+         int S[]={73,65,297,68,90,161,78,76,50,60,304,200,60,60,78,124};
+     V.CAPTION=C;
+     V.FIELD=F;    
+     V.FSIZE=S;
+    }
+    
+   @Override
+    public  String PREV_QUERY(Gridr GRID) {//Формирование строки запроса
+        
+    if (CH[0].GETVALUE()) { //если включили
+    V.SELE="SELECT *  FROM d_taskp1_v WHERE status_run<9 order by taskp desc "; //для не законченных
+    }else {
+    V.SELE="SELECT *  FROM d_taskp1_v  order by taskp desc "; //для  законченных
+            }
+    return V.SELE;
+  }
+
+   @Override
+    public boolean QUERY(Gridr GRID) {//Формирование строки запроса
+      V.TF=super.QUERY(GRID);  
+      if (!V.TF){ return false;} 
+      /*
+      V.SELE="SELECT *  FROM d_taskp1_v WHERE status_run=7  order by taskp desc "; //для ожидающих транспортных для ручного перемещения
+      if (P.SQLEXECT(V.SELE, "UD", false)==null || A.RECCOUNT("UD")==0)  {return V.TF;}
+             if (P.MESSYESNO("Завершить операцию перемещения от "+A.GETVALS("UD.eq_source")+" к "+A.GETVALS("UD.eq_target")+" по заданию "+A.GETVALS("UD.taskp")+" ?")!=0) {
+              return V.TF;
+             }
+             if (P.MESSYESNO("Вы уверены что кожа находится на "+A.GETVALS("UD.eq_target")+" по заданию "+A.GETVALS("UD.taskp")+" ?")!=0) {
+              return V.TF;
+             }
+             
+*/
+      return V.TF;  
+    }
+    
+   @Override
+    public String PREV_QUERY_REC(Gridr GRID) {// для таблиц получение запроса для одиночной записи
+        V.SELE = "SELECT *  FROM d_taskp3gr_v WHERE ПОЛЕ-КЛЮЧ" +A.GETVALSQL(AL1+".ПОЛЕ-КЛЮЧ");// для вызова при редактировании
+        return V.SELE;
+    }
+    
+    @Override
+    public void LOC_ABOUT() {//Расположение объектов относительно друг друга
+      if (G[0].SCROLL!=null) {
+            G[0].SCROLL.setBounds(1, 1, this.getWidth()-20, this.getHeight()-80);
+        }        
+     locate(B[0],null,V.LOC_LEFT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
+     locate(B[1],B[0],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
+     locate(B[2],B[1],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
+     locate(B[3],B[2],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
+     locate(B[4],B[3],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
+     locate(B[5],B[4],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
+     locate(CH[0],B[5],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
+    }
+    
+  @Override    
+  public void OPEN(){
+  G[0].SETFOCUS();
+  }
+    
+    @Override
+    public boolean ISEDIT(Gridr GRID, int col) {//Разрешение на корректуру колонки
+             if (GRID.FIELD[col-1].contains("BIT_")   ) {
+                return false;
+            }
+        return super.ISEDIT(GRID, col); //по умолчанию запроещено false
+    }
+      @Override
+     public void CHANGERECNO(Gridr GRID,int row,int rec)   {//выполняется при изменении записи в гриде
+     }
+    
+   @Override
+    public void CLICK_ALL(String name) {//нажатие мышки на объекты формы
+         if ("B9".equals(name)) {//Для кнопки BO
+             P.SQLEXECT("select taskp_run("+VMES.idConfig+")", "UD");
+             QUERY(G[0]);
+           }
+        if ("B0".equals(name)) {//по операциям
+     String AL="UD_TASK_OP";
+          String  WHERE ="";
+            WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
+            V.SELE = "";
+            V.SELE = "SELECT A.* \n" ;
+             V.SELE=V.SELE+"FROM d_taskp4_v A"+"\n";
+             V.SELE=V.SELE+"WHERE  "+WHERE+"  \n";             
+             V.SELE=V.SELE+"ORDER BY npp,code_op "+"\n";             
+         FF._CLIPTEXT(V.SELE);
+         P.SQLEXECT(V.SELE, AL);
+                boolean tf=P.DOVIEW(AL, " ДАННЫЕ ПО ЗАДАНИЮ "+A.GETVALS(AL1+".taskp")
+                        ,"№ п.п.","Код операции","Название операции","Тип операции","Кол-во деталей","Время начала","Время окончания","Время выполнения","Ид. ячейки отправителя","Ид. ячейки получателя","Статус","Номер  статуса отправителя","Название  статуса отправителя","Номер  статуса получателя","Название  статуса получателя"
+                        ,"npp","code_op","name_op","name_type_op","count_det","time1","time2","time_run","eq_source","eq_target","status_run_name","state_id_source","state_name_source","state_id_target","state_name_target"
+                        ,30,70,463,93,52,133,134,50,50,50,120,50,120,50,120);
+            
+        }
+          String url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/MES_R?" ;
+        
+         if ("B1".equals(name)) {//
+         int opm=  P.MENU(new String[]{"Переставить тележку", "Инициализация тележек"}, B[1], new java.awt.Font("Arial", 1, 16));             
+           if (opm==0) {
+               return ;
+           }
+           String p1="",in="";
+           if (opm==1) {
+            in="code=06";
+           }
+           if (opm==2) {
+            in="code=07";
+           }
+           String out=P.WEB_GET(url+in,"","");
+           P.MESS(out); ;
+           return ;           
+           }
+
+          String taskp=  A.GETVALS(AL1+".taskp"); 
+          String code_op=  A.GETVALS(AL1+".code_op");
+          String code_op_tr=  A.GETVALS(AL1+".code_op_tr");
+          int id_type_op=  A.GETVALN(AL1+".id_type_op"); 
+          int id_type_op_tr=  A.GETVALN("CONFIG.id_type_op_tr"); 
+          int idconfig=  A.GETVALN("CONFIG.id"); 
+          int id_taskp4=  A.GETVALN(AL1+".id_taskp4"); 
+          int id_taskp4_tr=  A.GETVALN(AL1+".id_taskp4_tr"); 
+         
+         if ("B2".equals(name)) {//
+/*             
+          if (P.MESSYESNO("Перезапустить операцию "+code_op+" по заданию "+taskp+" ?")!=0) {
+              return ;
+          }
+  */
+          int  opm1=  P.MENU(new String[]{"Перезапустить технологическую "+A.GETVALS(AL1+".code_op")+"-"+A.GETVALS(AL1+".name_op")
+                    , "Перезапустить транспортную "+A.GETVALS(AL1+".code_op_tr")+"-"+A.GETVALS(AL1+".name_op_tr")}, B[2], new java.awt.Font("Arial", 1, 16));
+           if (opm1==0) {
+               return ;
+           }
+          int koef=1; String p1="";
+          if (opm1==2) { //ЕСЛИ ТРАНСПОРТННАЯ
+           int opm2=  P.MENU(new String[]{"Полная операция", "Только выгрузка"}, B[2], new java.awt.Font("Arial", 1, 16));
+           if (opm2==0) {
+               return ;
+           }
+           if (opm2==2) {
+               koef=-1;
+           }
+            p1="0022~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op_tr+"~"+koef+"~"+id_taskp4_tr;                     //
+          } else {
+            p1="002~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op+"~"+koef+"~"+id_taskp4;                     //
+          }
+           String in="code=045&p1="+p1;
+           String out=P.WEB_GET(url+in,"","");
+             P.MESS(out); ;
+             QUERY(G[0]);
+            G[0].SETFOCUS();  
+            return;
+           }
+         if ("B3".equals(name)) {//
+/*             
+          if (P.MESSYESNO("Закрыть как выполненную операцию "+code_op+" по заданию "+taskp+" ?")!=0) {
+              return ;
+          }
+*/
+          int  opm1=  P.MENU(new String[]{"Завершить технологическую "+code_op+"-"+A.GETVALS(AL1+".name_op")
+                    , "Завершить транспортную "+code_op_tr+"-"+A.GETVALS(AL1+".name_op_tr")}, B[2], new java.awt.Font("Arial", 1, 16));
+           if (opm1==0) {
+               return ;
+           }
+           String p1="";
+          if (opm1==1) {
+           p1="003~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op+"~"+id_taskp4_tr ;                    //002~1~347~10005
+          } else{
+           p1="0032~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op_tr+"~"+id_taskp4_tr ;                    //002~1~347~10005
+          }
+           String in="code=045&p1="+p1;
+           String out=P.WEB_GET(url+in,"","");
+           P.MESS(out); ;
+           QUERY(G[0]);
+           G[0].SETFOCUS();            
+          
+           }
+         if ("B4".equals(name)) {//
+          if (P.MESSYESNO("Исключить из обработки  задание "+taskp+" ? (поставить в ошибку 13))")!=0) {
+              return ;
+          }
+           String p1="004~"+V.MAC+"~"+idconfig+"~"+taskp ;                    //002~1~347
+           String in="code=045&p1="+p1;
+           String out=P.WEB_GET(url+in,"","");
+           P.MESS(out); ;
+           QUERY(G[0]);
+           G[0].SETFOCUS();            
+          
+           }
+         if ("B5".equals(name)) {//
+          if (P.MESSYESNO(" Инициализировать  и перезапустить задание "+taskp+" ?")!=0) {
+              return ;
+          }
+           String p1="005~"+V.MAC+"~"+idconfig+"~"+taskp ;                    //002~1~347
+           String in="code=045&p1="+p1;
+           String out=P.WEB_GET(url+in,"","");
+           P.MESS(out); ;
+           QUERY(G[0]);
+           G[0].SETFOCUS();            
+          
+           }
+
+         
+        if ("CH0".equals(name)) {//Включить 
+            QUERY(G[0]);             
+            G[0].SETFOCUS();            
+        }
+        
+    }
+    
+    
+    @Override
+    public void DEPLOY(String name) { 
+        String NAMEF="d_taskp3gr_v"; 
+        P.CLOSEFORM(NAMEF); 
+        A.CLOSE(NAMEF); 
+        Formr form=P.DOFORM(NAMEF); 
+        form.PARENTFORM=this; 
+    }    // для дочерних объектов на РАЗВЕРНУТЬ ИЗ ТУЛБАРА ДЛЯ ГРИДА 
+    
+    
+    
+    
+     }//окнчание класса
