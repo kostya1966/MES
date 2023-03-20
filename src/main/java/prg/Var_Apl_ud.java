@@ -10,7 +10,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.Objects;
 
-public class Var_Apl {
+public class Var_Apl_ud {
     public static String idConfig ="1"; //ИДЕНТИЦИКАТОР ТЕКУЩЕЙ НАСТРОЙКИ
     public static String idStation ="0"; //ИДЕНТИЦИКАТОР ТЕКУЩЕЙ станции
     public static String Config_APL = V.CONFIGS_DIRECTORY+"Config_APL.mem"; //  ВЫЗОВ ФОРМЫ ПРИ ЗАПУСКЕ
@@ -28,13 +28,13 @@ public class Var_Apl {
      */
     public static void SAVE_FILE_APL(int nfile){
       if (nfile==0 || nfile==1) {
-          P.SAVETOMEM(Config_APL, new String[]{idConfig,idStation});
+          P.SAVETOMEM(Config_APL, new String[]{idConfig," ",FF.STR(V.FONT_MENU)});
       }
       if (nfile==0 || nfile==2) {
-          P.SAVETOMEM(Var_Apl.FILE_LABEL2, Var_Apl.PRINT_LABEL2);
+          P.SAVETOMEM(Var_Apl_ud.FILE_LABEL2, Var_Apl_ud.PRINT_LABEL2);
       }
         if (nfile==0 || nfile==3) {
-            P.SAVETOMEM(FILE_COM2, Var_Apl.COM_2);
+            P.SAVETOMEM(FILE_COM2, Var_Apl_ud.COM_2);
         }
 
 

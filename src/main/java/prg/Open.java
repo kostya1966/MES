@@ -8,16 +8,16 @@ public class Open{
         tf = VER_BASA();
 
         if (tf) {
-            P.WRITE_INFO("Номер текущей конфигурации :"+Var_Apl.idConfig);
+            P.WRITE_INFO("Номер текущей конфигурации :"+ VMES.idConfig);
         }
         return tf;
     }
 
     public static boolean CONFIG() { // ВЫГРУЗКА ДАННЫХ ПО СИСТЕМНЫМ НАСТРОЙКАМ
-        V.SELE="SELECT A.*  FROM CONFIG A WHERE ID="+Var_Apl.idConfig;
+        V.SELE="SELECT A.*  FROM CONFIG A WHERE ID="+ VMES.idConfig;
         if  (P.SQLEXECT(V.SELE, "CONFIG",false)==null) {return false;};
         if (A.RECCOUNT("CONFIG")==0)     {
-            P.MESSERR("Требуется настроить конфигурацию для номера "+Var_Apl.idConfig);
+            P.MESSERR("Требуется настроить конфигурацию для номера "+ VMES.idConfig);
             return false;
         }
 

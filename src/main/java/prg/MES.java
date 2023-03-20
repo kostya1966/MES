@@ -33,8 +33,8 @@ public  class MES {
         //**********************************************
         V.ARM=8;  //
         V.TITLE = "Сервис для MES-Планировщик";
-        V.VER = 1.01;
-        V.NVER=" FULFILLMENT  "+ FF.STR(V.VER)+ " от 17.03.2022г.";
+        V.VER = 1.02;
+        V.NVER=" FULFILLMENT  "+ FF.STR(V.VER)+ " от 20.03.2022г.";
         V.VER_INFO=" Разработчик ООО 'Лацит'\n   ";
         V.PROGRAMM = "SERVICES";
         V.VER_CHANGE="";
@@ -52,7 +52,7 @@ public  class MES {
                 V.USER_MENU="###";
                 V.USER_ADMIN=3;
 */
-                Var_Apl.RESTORE_FILE_APL(0); //восстановление настроек приложение
+                VMES.RESTORE_FILE_MES(); //восстановление настроек приложение
                 V.Main_Menu=new Menu_s(); // показ меню
                 Open.RUN();
                 V._SCREEN.setTitle(V.TITLE + "        Пользователь:" + V.USER_FIO+" "+V.NVER+"     "+V.Conn[0].CONNECT_URL);
@@ -69,11 +69,13 @@ public  class MES {
     public static boolean run_start() {
         VMES.RESTORE_FILE_MES(); ; //ОБЩИЕ НАСТРОЙКИ
         Open.CONFIG();
+/*
         V.MENU_ITEMS1.clear();
         V.MENU_ITEMS2.clear();
         V._SCREEN.remove(V._SCREEN.getMenuBar());
         VMES._MENU=null;
         VMES._MENU = new Menu_s();
+*/
         V._SCREEN.setTitle(V.TITLE + "        Пользователь:" + V.USER_FIO+" Конфигурация:"+A.GETVALS("CONFIG.ID")+" "+V.CONNECT_URL);
         V._SCREEN.LOC_ABOUT();
         if (!"".equals(VMES.DO_FORM.trim())) { //ЕСЛИ НЕ ПУСТОЕ ТО ЗАПУСК ФОРМЫ
