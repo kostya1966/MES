@@ -194,7 +194,7 @@ public e_taskp() {
            if (opm2==2) {
                koef=-1;
            }
-            p1="0022~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op_tr+"~"+koef+"~"+id_taskp4_tr;                     //
+            p1="0022~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op_tr+"~"+koef+"~"+id_taskp4_tr;                     // если транспортная
           } else {
             p1="002~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op+"~"+koef+"~"+id_taskp4;                     //
           }
@@ -218,7 +218,7 @@ public e_taskp() {
            }
            String p1="";
           if (opm1==1) {
-           p1="003~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op+"~"+id_taskp4_tr ;                    //002~1~347~10005
+           p1="003~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op+"~"+id_taskp4 ;                    //002~1~347~10005
           } else{
            p1="0032~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op_tr+"~"+id_taskp4_tr ;                    //002~1~347~10005
           }
