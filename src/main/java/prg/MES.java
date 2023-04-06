@@ -33,7 +33,7 @@ public  class MES {
         //**********************************************
         V.ARM=8;  //
         V.TITLE = "Сервис для MES-Планировщик";
-        V.VER = 1.02;
+        V.VER = 1.03;
         V.NVER=" FULFILLMENT  "+ FF.STR(V.VER)+ " от 20.03.2022г.";
         V.VER_INFO=" Разработчик ООО 'Лацит'\n   ";
         V.PROGRAMM = "SERVICES";
