@@ -1,0 +1,9 @@
+/target/
+/Configs/
+/Config_MES.mem
+/d_task.mem
+/git_create.bat
+/KAFKA_TEST.MEM
+/log4j-application.log
+/st_zakaz_import.mem
+/SystemProperties.txt

@@ -38,7 +38,6 @@ http://172.30.0.225:8082/checkModelArt?model=526050&art=26053 q
 */
 import aplclass.KafkaServer;
 import elements.*;
-import com.lacit.json_class.ClassJson;
 import org.json.JSONObject;
 import prg.A;
 import prg.FF;

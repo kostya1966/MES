@@ -11,7 +11,7 @@
     <packaging>jar</packaging>
     <version>1.0</version>
     <!--
-        <name>FFM</name>
+        <name>MES</name>
     -->
 
     <properties>
@@ -59,7 +59,7 @@
                         <manifest>
                             <addClasspath>true</addClasspath>
                             <classpathPrefix>lib</classpathPrefix>
-                            <mainClass>prg.FFM</mainClass>
+                            <mainClass>prg.MES</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
@@ -89,7 +89,7 @@
                             <configuration>
                                 <archive>
                                     <manifest>
-                                        <mainClass>prg.FFM</mainClass>
+                                        <mainClass>prg.MES</mainClass>
                                     </manifest>
                                 </archive>
                                 <descriptorRefs>
@@ -137,7 +137,7 @@
         </dependency>
         <dependency>
             <groupId>com.RKV</groupId>
-            <artifactId>FFM_S</artifactId>
+            <artifactId>BaseService</artifactId>
             <version>1.1</version>
             <scope>compile</scope>
         </dependency>
