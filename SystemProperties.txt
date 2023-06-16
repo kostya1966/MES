@@ -1,4 +1,4 @@
-Конфигурация при запуске 07.06.2023 11:44:23
+Конфигурация при запуске 15.06.2023 13:36:37
 {java.specification.version=15
 sun.cpu.isalist=amd64
 sun.jnu.encoding=Cp1251
