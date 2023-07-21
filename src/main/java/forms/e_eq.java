@@ -81,10 +81,10 @@ public e_eq() {
     @Override
     public void LOC_ABOUT() {//Расположение объектов относительно друг друга
       if (G[0].SCROLL!=null) {
-            G[0].SCROLL.setBounds(1, 1, this.getWidth()/10*8, (this.getHeight()-10));
+            G[0].SCROLL.setBounds(1, 1, this.getWidth()/10*8, (this.getHeight()-30));
         }        
       if (G[1].SCROLL!=null) {
-            G[1].SCROLL.setBounds(G[0].SCROLL.getX()+G[0].SCROLL.getWidth(), 1, this.getWidth()/10*2, (this.getHeight()-10));
+            G[1].SCROLL.setBounds(G[0].SCROLL.getX()+G[0].SCROLL.getWidth(), 1, this.getWidth()/10*2, (this.getHeight()-30));
         }        
       
      locate(B[0],null,V.LOC_LEFT,0,G[1].SCROLL,V.LOC_DOWN,0) ;  
