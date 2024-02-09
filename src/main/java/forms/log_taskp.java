@@ -8,21 +8,23 @@ import prg.V;
 public class log_taskp extends Formr {
  private final String AL1="log_taskp";
  public String FILEMEM="log_taskp.mem";
+ public String taskp_filtr="";
 
 public log_taskp() {  
-    super("log_taskp","Протокол обмена на выполнение тех. операций ",500,300); 
+
+    super("log_taskp","Протокол обмена на выполнение тех. операций ",500,300);
 }
     
     @Override
     public void LOAD_OBJ() { //вызывается из конструктора
     //P.WRITE_INFO("Сообщение в инфопанели");        
      B[0] =P.addobjB(this, "B0", "Удалить LOG", "Удаляет из таблицы все записи логирования"); 
-     B[1] =P.addobjB(this, "B1", "Удалить задание", "Удалить текущее задание из системы обработки"); 
+     B[1] =P.addobjB(this, "B1", "Выбрать задание", "Установить/сбросить фильтр на определенное кожзадание ");
      B[2] =P.addobjB(this, "B2", "Перезапустить операцию", "Перезапустить текущую операцию для текущего  задания"); 
      B[3] =P.addobjB(this, "B3", "Завершить операцию", "Программно завершить текущую операцию для текущего  задания"); 
      B[4] =P.addobjB(this, "B4", "Исключить  задание", "Программно завершить выполнение текущего задания (статус ошибка 13)"); 
      B[0].setEnabled(P.VALID_MENUD("102") || V.USER_ADMIN>=3); // доступ 
-     B[1].setVisible(false); // при создании кода программно
+     //B[1].setVisible(false); // при создании кода программно
      B[2].setVisible(false); // при создании кода программно
      B[3].setVisible(false); // при создании кода программно
      B[4].setVisible(false); // при создании кода программно
@@ -44,23 +46,26 @@ public log_taskp() {
     }
    @Override
     public  void PREV_INITCOLUMN(Gridr GRID) {//Формирование массива для таблицы шапки и колонок , если несколько то по имени таблицы
-         String C[]={"Ид. записи","Номер кожзадания","Код ТО","Название тех. операции","Отправитель","Получатель - исполнитель","Статус выполнения","Описание действия","Время  действия","Номер таска","Сообщение json","Номер конф."};
-         String F[]={"id","taskp","code_op","name_op","eq_source","eq_target","status_run","text","time_run","task_id","json","idconfig"};
-         int S[]={76,82,59,253,83,100,79,276,131,80,1200,50};
-     V.CAPTION=C;
-     V.FIELD=F;    
-     V.FSIZE=S;
+       V.CAPTION= new String[]{"Ид. записи","Номер кожзадания","Код ТО","Название тех. операции","Отправитель","Получатель - исполнитель","Статус выполнения","Описание действия","Время  действия","Номер таска","Сообщение json","Номер конф."};
+       V.FIELD= new String[]{"id","taskp","code_op","name_op","eq_source","eq_target","status_run","text","time_run","task_id","json","idconfig"};
+       V.FSIZE= new int[]{76,65,59,283,58,53,45,329,131,58,1432,50};
     }
     
    @Override
     public  String PREV_QUERY(Gridr GRID) {//Формирование строки запроса
         String SELE="";
+        String WHERE="";
+       if (!taskp_filtr.isEmpty()) { //если ФИЛЬРТ ПО  ЗАДАНИЮ
+           WHERE = WHERE + " AND taskp="+taskp_filtr;
+       }
     if (CH[0].GETVALUE()) { //если включили
-     SELE="SELECT *  FROM log_taskp WHERE vid>2 ORDER BY id DESC";
-    } else  {
-     SELE="SELECT *  FROM log_taskp ORDER BY id DESC";
+        WHERE = WHERE + " AND vid>2";
     }
-    return SELE;
+    if (!WHERE.isEmpty()) {
+        WHERE=" WHERE "+FF.SUBSTR(WHERE,5);
+    }
+     SELE="SELECT *  FROM log_taskp "+WHERE+" ORDER BY id DESC";
+     return SELE;
   }
     
    @Override
@@ -110,16 +115,25 @@ public log_taskp() {
             QUERY(G[0]);             
             G[0].SETFOCUS();            
            }
-         if ("B1".equals(name)) {//
-          String taskp=  A.GETVALS(AL1+".taskp"); 
-          if (P.MESSYESNO("Удалить задание "+taskp+" ?")!=0) {
-              return ;
-          }
-            V.SELE = "" ;
-            V.SELE=V.SELE+"DELETE FROM d_taskp1 WHERE taskp="+taskp+"\n";
-            if (P.SQLEXECUT(V.SELE)!=true){ return ;}
-            G[0].SETFOCUS();            
-           }
+         if ("B1".equals(name)) {//ыильтр на задание
+             V.SELE = "" ;
+             V.SELE=V.SELE+"SELECT taskp FROM log_taskp GROUP BY taskp ORDER BY taskp DESC ;"+"\n";
+             //if (P.SQLEXECT(V.SELE,"UD")==null) { return ;}
+             String[] strm1=P.FILL_ARRAY_FROM_QUERY(V.SELE);
+             strm1[0]="ВСЕ ЗАДАНИЯ";
+             int BAR1 = P.MENU(strm1, B[1], new java.awt.Font("Arial", 1, 16));
+
+             if (BAR1 == 0) {
+                 return;
+             }
+             if (BAR1 == 1) {
+                 taskp_filtr="";
+             } else {
+                 taskp_filtr=strm1[BAR1-1];
+             }
+             QUERY(G[0]);
+             G[0].SETFOCUS();
+         }
          if ("B2".equals(name)) {//
           String taskp=  A.GETVALS(AL1+".taskp"); 
           String code_op=  A.GETVALS(AL1+".code_op"); 
