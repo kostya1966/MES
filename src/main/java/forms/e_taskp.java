@@ -23,9 +23,10 @@ public e_taskp() {
      B[2] =P.addobjB(this, "B2", "Перезапустить операцию", "Перезапустить текущую операцию для текущего  задания"); 
      B[3] =P.addobjB(this, "B3", "Завершить операцию", "Программно завершить текущую операцию для текущего  задания"); 
      B[4] =P.addobjB(this, "B4", "Исключить  задание", "Программно завершить выполнение текущего задания (статус ошибка 13)"); 
-     B[5] =P.addobjB(this, "B5", "Перезапустить задание", "Инициализация задания для нового запуска (статус 0)"); 
-     
-     CH[0] = P.addobjCH(this, "CH0", "Текущие задания");     //
+     B[5] =P.addobjB(this, "B5", "Перезапустить задание", "Инициализация задания для нового запуска (статус 0)");
+     B[6] =P.addobjB(this, "B6", "ЛОГ выполнения", "Просмотр лога выполнения ткущего задания на текущий момент времени");
+
+        CH[0] = P.addobjCH(this, "CH0", "Текущие задания");     //
      
      G[0] =P.addobjG(this,AL1,1,1,880, 500); 
      B[0].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
@@ -64,7 +65,7 @@ public e_taskp() {
     if (CH[0].GETVALUE()) { //если включили
     V.SELE="SELECT *  FROM d_taskp1_v WHERE status_run<9 order by taskp desc "; //для не законченных
     }else {
-    V.SELE="SELECT *  FROM d_taskp1_v  order by taskp desc "; //для  законченных
+    V.SELE="SELECT *  FROM d_taskp1_v  order by taskp desc LIMIT 600"; //для  законченных
             }
     return V.SELE;
   }
@@ -104,7 +105,9 @@ public e_taskp() {
      locate(B[3],B[2],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
      locate(B[4],B[3],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
      locate(B[5],B[4],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
-     locate(CH[0],B[5],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
+     locate(CH[0],B[5],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
+     locate(B[6],B[5],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
+
     }
     
   @Override    
@@ -129,8 +132,23 @@ public e_taskp() {
              P.SQLEXECT("select taskp_run("+VMES.idConfig+")", "UD");
              QUERY(G[0]);
            }
-        if ("B0".equals(name)) {//по операциям
-     String AL="UD_TASK_OP";
+       if ("B6".equals(name)) {//лог по заданию
+           String taskp=A.GETVALS(AL1+".taskp");
+           String AL="UD_"+taskp;
+           V.SELE = "";
+           V.SELE = "SELECT A.*  FROM log_taskp A WHERE A.taskp="+taskp+" AND vid>2 ORDER BY id DESC" ;
+           FF._CLIPTEXT(V.SELE);
+           P.SQLEXECT(V.SELE, AL);
+           boolean tf=P.DOVIEW(AL, "ЛОГ ВЫПОЛНЕНИЯ ПО ЗАДАНИЮ "+taskp
+                   ,"Ид. записи","Код ТО","Название тех. операции","Отправитель","Получатель - исполнитель","Описание действия","Время  действия","Номер таска"
+                   ,"id","code_op","name_op","eq_source","eq_target","text","time_run","task_id"
+                   ,60,50,250,70,70,250,125,60);
+           A.CLOSE(AL);
+           return;
+       }
+
+         if ("B0".equals(name)) {//по операциям
+          String AL="UD_TASK_OP";
           String  WHERE ="";
             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
             V.SELE = "";
@@ -144,12 +162,11 @@ public e_taskp() {
                         ,"№ п.п.","Код операции","Название операции","Тип операции","Кол-во деталей","Время начала","Время окончания","Время выполнения","Ид. ячейки отправителя","Ид. ячейки получателя","Статус","Номер  статуса отправителя","Название  статуса отправителя","Номер  статуса получателя","Название  статуса получателя"
                         ,"npp","code_op","name_op","name_type_op","count_det","time1","time2","time_run","eq_source","eq_target","status_run_name","state_id_source","state_name_source","state_id_target","state_name_target"
                         ,30,70,463,93,52,133,134,50,50,50,120,50,120,50,120);
-            
+            return;
         }
           String url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/MES_R?" ;
-        
          if ("B1".equals(name)) {//
-         int opm=  P.MENU(new String[]{"Переставить тележку", "Инициализация тележек"}, B[1], new java.awt.Font("Arial", 1, 16));             
+         int opm=  P.MENU(new String[]{"Переставить тележку", "Закрытие всех заданий для тележек"}, B[1], new java.awt.Font("Arial", 1, 16));
            if (opm==0) {
                return ;
            }
