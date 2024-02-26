@@ -13,5 +13,12 @@
       <jdbc-driver>org.postgresql.Driver</jdbc-driver>
       <jdbc-url>jdbc:postgresql://172.30.0.96:5432/mes</jdbc-url>
     </data-source>
+    <data-source source="LOCAL" name="ORACLE 192.168.2.205" uuid="d5d92ea5-e8c6-4d8d-b640-affecc74d769">
+      <driver-ref>oracle</driver-ref>
+      <synchronize>true</synchronize>
+      <auto-commit>false</auto-commit>
+      <jdbc-driver>oracle.jdbc.OracleDriver</jdbc-driver>
+      <jdbc-url>jdbc:oracle:thin:@192.168.2.205:1521:ORCL</jdbc-url>
+    </data-source>
   </component>
 </project>
