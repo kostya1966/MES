@@ -42,12 +42,9 @@ public e_eq() {
    @Override
     public  void PREV_INITCOLUMN(Gridr GRID) {//Формирование массива для таблицы шапки и колонок , если несколько то по имени таблицы
    if (GRID.getName().equals(AL0)) {
-         String C[]={"Код оборудования","Название или модель оборудования","Код типа  оборудования","Статус код","Статус название","Время обновления статусов","Остаток выполнения операции сек.","Процент выполнения операции","Выполняемое кожзадание","Номер таска","Последнее кожзадание","Последний таск","Кол-во операций","Время получения нового статуса","Время формирования данных","Название типа оборудования","Инвентарный номер","Время последнего выполнения"};
-         String F[]={"eq_id","eq_name","eq_type","state_id","state_name","time_update","end_time_sec","persentage","taskp","task_id","taskp_last","task_id_last","count_run","time_state","date_s","eq_ntype","inv_n","last_run"};
-         int S[]={52,245,44,46,113,131,73,82,82,66,74,68,60,128,129,145,93,121};
-     V.CAPTION=C;
-     V.FIELD=F;    
-     V.FSIZE=S;
+       V.CAPTION= new String[]{"Код оборудования","Название или модель оборудования","Код типа  оборудования","Статус название","Время обновления статусов","Остаток выполнения операции сек.","Процент выполнения операции","Выполняемое кожзадание","Номер таска","Кол-во операций","Последнее кожзадание","Последний таск","Статус ошшибки","Время получения нового статуса","Время формирования данных","Время последнего выполнения","Название типа оборудования","Инвентарный номер","Статус код"};
+       V.FIELD= new String[]{"eq_id","eq_name","eq_type","state_name","time_update","end_time_sec","persentage","taskp","task_id","count_run","taskp_last","task_id_last","error","time_state","date_s","last_run","eq_ntype","inv_n","state_id"};
+       V.FSIZE= new int[]{52,224,44,92,131,65,68,66,59,60,74,68,60,128,129,121,145,93,46};
    }
    if (GRID.getName().equals(AL1)) {
          String C[]={"Код операции","Название операции","Код оборудования"};
@@ -81,10 +78,10 @@ public e_eq() {
     @Override
     public void LOC_ABOUT() {//Расположение объектов относительно друг друга
       if (G[0].SCROLL!=null) {
-            G[0].SCROLL.setBounds(1, 1, this.getWidth()/10*8, (this.getHeight()-30));
+            G[0].SCROLL.setBounds(1, 1, this.getWidth()/10*9, (this.getHeight()-30));
         }        
       if (G[1].SCROLL!=null) {
-            G[1].SCROLL.setBounds(G[0].SCROLL.getX()+G[0].SCROLL.getWidth(), 1, this.getWidth()/10*2, (this.getHeight()-30));
+            G[1].SCROLL.setBounds(G[0].SCROLL.getX()+G[0].SCROLL.getWidth(), 1, this.getWidth()/10*1, (this.getHeight()-30));
         }        
       
      locate(B[0],null,V.LOC_LEFT,0,G[1].SCROLL,V.LOC_DOWN,0) ;  

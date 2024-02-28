@@ -11,7 +11,6 @@ public class log_taskp extends Formr {
  public String taskp_filtr="";
 
 public log_taskp() {  
-
     super("log_taskp","Протокол обмена на выполнение тех. операций ",500,300);
 }
     
@@ -131,6 +130,7 @@ public log_taskp() {
              } else {
                  taskp_filtr=strm1[BAR1-1];
              }
+             setTitle("Протокол обмена на выполнение тех.операций "+strm1[BAR1-1]);
              QUERY(G[0]);
              G[0].SETFOCUS();
          }
