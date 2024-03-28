@@ -91,7 +91,7 @@ public e_taskp() {
    @Override
     public String PREV_QUERY_REC(Gridr GRID) {// для таблиц получение запроса для одиночной записи
         V.SELE = "SELECT *  FROM d_taskp3gr_v WHERE ПОЛЕ-КЛЮЧ" +A.GETVALSQL(AL1+".ПОЛЕ-КЛЮЧ");// для вызова при редактировании
-        return V.SELE;
+        return V.SELE;  
     }
     
     @Override
