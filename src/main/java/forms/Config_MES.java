@@ -82,8 +82,9 @@ public class Config_MES extends Formr {
          String AL="UD_config";
          V.SELE="SELECT id,text FROM CONFIG ORDER BY ID  ";             
          P.SQLEXECT(V.SELE, AL);
-         Boolean tf = P.DOVIEW(1, "Выбрать конфигурацию", "Выход без изменения", AL, "Выберите вид конфигурации", 0, 0, 
-                 "Номер","Название конфигурации","ID","TEXT", 40,460);
+            Boolean tf =P.DOVIEW(0, "Выбрать конфигурацию", "Выход без изменения", AL, "Выберите вид конфигурации", 0, 0,
+                    "Номер","Название конфигурации","id","text", 40,460);
+
              if (!tf) {return;}
              GETF("F0").SETVALUE(A.GETVALS(AL+".ID"));
         }
