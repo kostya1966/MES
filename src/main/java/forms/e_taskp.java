@@ -106,7 +106,7 @@ public e_taskp() {
      locate(B[4],B[3],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
      locate(B[5],B[4],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
      locate(CH[0],B[5],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
-     locate(B[6],B[5],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
+     locate(B[6],CH[0],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
 
     }
     
