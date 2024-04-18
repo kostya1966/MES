@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="mes_bw" uuid="287c796f-01a5-4f86-971f-819c9a88b8f0">
+    <data-source source="LOCAL" name="mes_24" uuid="287c796f-01a5-4f86-971f-819c9a88b8f0">
       <driver-ref>postgresql</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://10.1.2.220:5000/mes_bw</jdbc-url>
+      <jdbc-url>jdbc:postgresql://172.31.1.80:5000/mes_24</jdbc-url>
     </data-source>
     <data-source source="LOCAL" name="mes" uuid="ab090f3f-9861-4267-89d6-560ac1fb66ac">
       <driver-ref>postgresql</driver-ref>
