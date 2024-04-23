@@ -5,7 +5,9 @@ import prg.FF;
 import prg.P;
 import prg.V;
 import prg.VMES;
-    
+
+import java.awt.*;
+
 public class e_taskp extends Formr {
  private final String AL1="d_taskp_run";
 public e_taskp() {  
@@ -51,9 +53,9 @@ public e_taskp() {
     }
    @Override
     public  void PREV_INITCOLUMN(Gridr GRID) {//Формирование массива для таблицы шапки и колонок , если несколько то по имени таблицы
-         String C[]={"Номер задания ПФ","Код последней операции","Название операции","Код типа операции","Название типа операции","Статус выполнения","Ид. ячейки отправителя","Ид. ячейки получателя","Деталей на задании","Код ТО","Название ТО","Статус выполнения ТО","Стаутус ТО предварительной","Стсатус текущего задания","Время выполнения","Время начала"};
-         String F[]={"taskp","code_op","name_op","id_type_op","name_type_op","status_run_name","eq_source","eq_target","count_det","code_op_tr","name_op_tr","status_run_tr_name","status_run_tr","status_run","time_run","time1"};
-         int S[]={73,65,297,68,90,161,78,76,50,60,304,200,60,60,78,124};
+       V.CAPTION= new String[]{"Номер задания ПФ","Код тех. операции","Название тех. операции","Статус выполнения","Время тех. операции","Ид. ячейки отправителя","Ид. ячейки получателя","Код лог.","Название логистической операции","Статус выполнения лог.","Время лог. операции","Код типа операции","Название типа операции","Стаутус ТО предварительной","Стсатус текущего задания","Деталей на задании","Время выполнения задания","Время начала задания"};
+       V.FIELD= new String[]{"taskp","code_op","name_op","status_run_name","time_run_op","eq_source","eq_target","code_op_tr","name_op_tr","status_run_tr_name","time_run_op_tr","id_type_op","name_type_op","status_run_tr","status_run","count_det","time_run","time1"};
+       V.FSIZE= new int[]{56,62,277,136,70,58,57,60,258,143,67,37,90,60,60,50,78,124};
      V.CAPTION=C;
      V.FIELD=F;    
      V.FSIZE=S;
@@ -288,8 +290,32 @@ public e_taskp() {
         Formr form=P.DOFORM(NAMEF); 
         form.PARENTFORM=this; 
     }    // для дочерних объектов на РАЗВЕРНУТЬ ИЗ ТУЛБАРА ДЛЯ ГРИДА 
-    
-    
-    
+
+
+    //изменение цвета в зависимости от условия
+    @Override
+    public Color DYNAMIC_CELL(Gridr grid, Component cell, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+      String name=grid.FIELD[column - 1];
+        if ((grid.getName().equals(AL1)  && ( name.equals("status_run_tr_name")
+                || name.equals("status_run_name")   )) ){ //по статусам
+            int status_run = A.GETVALN( AL1 + ".status_run", row + 1);
+            int status_run_tr = A.GETVALN( AL1 + ".status_run_tr", row + 1);
+
+            Color color = new Color(255, 255, 255);
+            if ((name.equals("status_run_name") && status_run==13) || (name.equals("status_run_tr_name") && status_run_tr==13) ) {
+                color = new Color(255, 0, 0);
+            }
+            if ((name.equals("status_run_name") && status_run==4) || (name.equals("status_run_tr_name") && status_run_tr==4) ) {
+                color = new Color(0, 255, 0); // желтый
+            }
+
+            if ((name.equals("status_run_name") && status_run==0) || (name.equals("status_run_tr_name") && status_run_tr==0) ) {
+               color = new Color(255, 255, 0); // желтый
+            }
+            return color;
+        }
+        return null;
+    }
+
     
      }//окнчание класса
