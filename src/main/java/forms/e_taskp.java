@@ -294,19 +294,21 @@ public e_taskp() {
     public Color DYNAMIC_CELL(Gridr grid, Component cell, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
       String name=grid.FIELD[column - 1];
         if ((grid.getName().equals(AL1)  && ( name.equals("status_run_tr_name")
-                || name.equals("status_run_name")   )) ){ //по статусам
+                || name.equals("status_run_name")
+                || name.equals("taskp")
+        )) ){ //по статусам
             int status_run = A.GETVALN( AL1 + ".status_run", row + 1);
             int status_run_tr = A.GETVALN( AL1 + ".status_run_tr", row + 1);
 
             Color color = new Color(255, 255, 255);
-            if ((name.equals("status_run_name") && status_run==13) || (name.equals("status_run_tr_name") && status_run_tr==13) ) {
+            if ((name.equals("status_run_name") && status_run==13) || (name.equals("status_run_tr_name") && status_run_tr==13) || (name.equals("taskp") && (status_run_tr==13 || status_run==13))) {
                 color = new Color(255, 0, 0);
             }
-            if ((name.equals("status_run_name") && status_run==4) || (name.equals("status_run_tr_name") && status_run_tr==4) ) {
+            if ((name.equals("status_run_name") && status_run==4) || (name.equals("status_run_tr_name") && status_run_tr==4)   || (name.equals("taskp") && (status_run_tr==4 || status_run==4) )) {
                 color = new Color(0, 255, 0); // желтый
             }
 
-            if ((name.equals("status_run_name") && status_run==0) || (name.equals("status_run_tr_name") && status_run_tr==0) ) {
+            if ((name.equals("status_run_name") && status_run==0) || (name.equals("status_run_tr_name") && status_run_tr==0)  || (name.equals("taskp") && status_run_tr==0 && status_run==0) ){
                color = new Color(255, 255, 0); // желтый
             }
             return color;
