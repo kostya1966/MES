@@ -57,13 +57,13 @@ public log_taskp() {
        if (!taskp_filtr.isEmpty()) { //если ФИЛЬРТ ПО  ЗАДАНИЮ
            WHERE = WHERE + " AND taskp="+taskp_filtr;
        }
-    if (CH[0].GETVALUE()) { //если включили
+    if (CH[0].GETVALUE()) { //если включили без сообщений промежуточных
         WHERE = WHERE + " AND vid>2";
     }
     if (!WHERE.isEmpty()) {
         WHERE=" WHERE "+FF.SUBSTR(WHERE,5);
     }
-     SELE="SELECT *  FROM log_taskp "+WHERE+" ORDER BY id DESC";
+     SELE="SELECT *  FROM log_taskp "+WHERE+" ORDER BY id DESC LIMIT 900";
      return SELE;
   }
     
