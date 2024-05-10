@@ -1,4 +1,4 @@
-Конфигурация при запуске 29.04.2024 08:11:18
+Конфигурация при запуске 06.05.2024 07:28:34
 {java.specification.version=15
 sun.cpu.isalist=amd64
 sun.jnu.encoding=Cp1251
