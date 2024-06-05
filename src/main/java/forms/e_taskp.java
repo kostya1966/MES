@@ -249,21 +249,28 @@ public e_taskp() {
           if (P.MESSYESNO("Исключить из обработки  задание "+taskp+" ? (поставить в ошибку 13))")!=0) {
               return ;
           }
+/*
            String p1="004~"+V.MAC+"~"+idconfig+"~"+taskp ;                    //002~1~347
            String in="code=045&p1="+p1;
-           String out=P.WEB_GET(url+in,"","");
+*/
+           url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
+           String in="code=041&taskp="+taskp;
+           String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=041&taskp=4
            P.MESS(out); ;
            QUERY(G[0]);
-           G[0].SETFOCUS();            
-          
+           G[0].SETFOCUS();
            }
          if ("B5".equals(name)) {//
           if (P.MESSYESNO(" Инициализировать  и перезапустить задание "+taskp+" ?")!=0) {
               return ;
           }
+/*
            String p1="005~"+V.MAC+"~"+idconfig+"~"+taskp ;                    //002~1~347
            String in="code=045&p1="+p1;
-           String out=P.WEB_GET(url+in,"","");
+*/
+             url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
+             String in="code=042&taskp="+taskp;
+           String out=P.WEB_GET(url+in,"","");  //http://172.31.1.90:8001/BACK?code=042&taskp=4
            P.MESS(out); ;
            QUERY(G[0]);
            G[0].SETFOCUS();            
