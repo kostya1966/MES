@@ -60,8 +60,12 @@ public class Menu_s extends MenuMain {
         if ((par+".1").equals(key)) {            P.DOFORM("CONFIG"); }
         ADDLIST(par+".2", "Настройка пользователей",3);//
         if ((par+".2").equals(key)) {            P.DOFORM("users");       }
+/*
         ADDLIST(par+".3", "Настройка окружения",3);//
         if ((par+".3").equals(key)) {            P.DOFORM("Config_MES");       }
+*/
+        ADDLIST(par+".3", "Локальные настройки приложения",3);
+        if ((par+".3").equals(key)) {            P.DOFORM("ConfigLoc"); }
 
         ADDLIST(par+".4", "Тест MQTT",3);
         if ((par+".4").equals(key)) {            P.DOFORM("MQTT_TEST"); }

@@ -145,8 +145,10 @@ public e_taskp() {
            A.CLOSE(AL);
            return;
        }
-
-         if ("B0".equals(name)) {//по операциям
+       if ("B0".equals(name)) {//по операциям
+           DEPLOY(AL1);
+       }
+         if ("B0old".equals(name)) {//по операциям
           String AL="UD_TASK_OP";
           String  WHERE ="";
             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
@@ -288,7 +290,7 @@ public e_taskp() {
     
     @Override
     public void DEPLOY(String name) { 
-        String NAMEF="d_taskp3gr_v"; 
+        String NAMEF="d_taskp4";
         P.CLOSEFORM(NAMEF); 
         A.CLOSE(NAMEF); 
         Formr form=P.DOFORM(NAMEF); 
