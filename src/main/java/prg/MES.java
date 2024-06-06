@@ -33,8 +33,8 @@ public  class MES {
         //**********************************************
         V.ARM=8;  //
         V.TITLE = "Сервис для MES-Планировщик ";
-        V.VER = 1.14;
-        V.NVER= V.TITLE + FF.STR(V.VER)+ " от 05.06.2024г.";
+        V.VER = 1.15;
+        V.NVER= V.TITLE + FF.STR(V.VER)+ " от 06.06.2024г.";
         V.VER_INFO=" Разработчик ООО 'Лацит'\n   ";
         V.PROGRAMM = "SERVICES";
         V.VER_CHANGE="";
@@ -52,9 +52,10 @@ public  class MES {
                 V.USER_MENU="###";
                 V.USER_ADMIN=3;
 */
-                VMES.RESTORE_FILE_MES(); //восстановление настроек приложение
+//                VMES.RESTORE_FILE_MES(); //восстановление настроек приложение
+                Var_Apl.RESTORE_FILE_APL(0); //восстановление настроек приложение
                 V.Main_Menu=new Menu_s(); // показ меню
-                Open.RUN();
+                Open.RUN(); //ОПРЕДЕЛЕНИЕ КОНФИГУРАЦИИ
                 V._SCREEN.setTitle(V.TITLE + "        Пользователь:" + V.USER_FIO+" "+V.NVER+"     "+V.Conn[0].CONNECT_URL);
                 if (!FF.EMPTY(V.DO_FORM)) {
                     P.DOFORM(V.DO_FORM);
