@@ -89,7 +89,7 @@ public e_taskp() {
     
    @Override
     public String PREV_QUERY_REC(Gridr GRID) {// для таблиц получение запроса для одиночной записи
-        V.SELE = "SELECT *  FROM d_taskp3gr_v WHERE ПОЛЕ-КЛЮЧ" +A.GETVALSQL(AL1+".ПОЛЕ-КЛЮЧ");// для вызова при редактировании
+        V.SELE = "SELECT *  FROM d_taskp1_v WHERE taskp=" +A.GETVALSQL(AL1+".taskp");// для вызова при редактировании
         return V.SELE;  
     }
     
@@ -166,11 +166,14 @@ public e_taskp() {
             return;
         }
           String url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/MES_R?" ;
-         if ("B1".equals(name)) {//
-         int opm=  P.MENU(new String[]{"Переставить тележку", "Закрытие всех заданий для тележек"}, B[1], new java.awt.Font("Arial", 1, 16));
+          String taskp=  A.GETVALS(AL1+".taskp");
+
+       if ("B1".equals(name)) {//
+         int opm=  P.MENU(new String[]{"<>Переставить тележку", "<>Закрытие всех заданий для тележек","Изменить автозапуск"}, B[1], new java.awt.Font("Arial", 1, 16));
            if (opm==0) {
                return ;
            }
+/*
            String p1="",in="";
            if (opm==1) {
             in="code=06";
@@ -181,9 +184,16 @@ public e_taskp() {
            String out=P.WEB_GET(url+in,"","");
            P.MESS(out); ;
            return ;           
+*/
+             url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
+             String in="code=043&taskp="+taskp;
+             String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=043&taskp=4
+             P.MESS(out); ;
+             QUERY_REC(G[0]);
+             G[0].SETFOCUS();
+
            }
 
-          String taskp=  A.GETVALS(AL1+".taskp"); 
           String code_op=  A.GETVALS(AL1+".code_op");
           String code_op_tr=  A.GETVALS(AL1+".code_op_tr");
           int id_type_op=  A.GETVALN(AL1+".id_type_op"); 
