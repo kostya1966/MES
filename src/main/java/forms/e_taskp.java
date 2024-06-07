@@ -46,16 +46,16 @@ public e_taskp() {
      GRID.RESTORECOL=1;//не восстанавливать размеры -0 
      GRID.ALIAS = GRID.getName();     //ИМЯ ГРИДА И АЛИАС СОВПАДАЮТ 
 //   GRID.FREAD="d_taskp3gr_v_K";//форма корректуры
-     GRID.ENABLE_DEPLOY = false;  //вызов другой формы спецификации
+     GRID.ENABLE_DEPLOY = true;  //вызов другой формы спецификации
      GRID.HEADERH=70;
      GRID.ENABLE_REFRESH=true; //разрешено включить автообновление
      GRID.QUERY_MESS=false;
     }
    @Override
     public  void PREV_INITCOLUMN(Gridr GRID) {//Формирование массива для таблицы шапки и колонок , если несколько то по имени таблицы
-       V.CAPTION= new String[]{"Номер задания ПФ","Код тех. операции","Название тех. операции","Статус выполнения","Время тех. операции","Ид. ячейки отправителя","Ид. ячейки получателя","Код лог.","Название логистической операции","Статус выполнения лог.","Время лог. операции","Код типа операции","Название типа операции","Стаутус ТО предварительной","Стсатус текущего задания","Деталей на задании","Время выполнения задания","Время начала задания"};
-       V.FIELD= new String[]{"taskp","code_op","name_op","status_run_name","time_run_op","eq_source","eq_target","code_op_tr","name_op_tr","status_run_tr_name","time_run_op_tr","id_type_op","name_type_op","status_run_tr","status_run","count_det","time_run","time1"};
-       V.FSIZE= new int[]{56,62,277,136,70,58,57,60,258,143,67,37,90,60,60,50,78,124};
+       V.CAPTION= new String[]{"Номер задания ПФ","Код тех. операции","Название тех. операции","Статус выполнения","Время тех. операции","Ид. ячейки отправителя","Ид. ячейки получателя","Код лог.","Название логистической операции","Статус выполнения лог.","Время лог. операции","Код типа операции","Название типа операции","Стаутус ТО предварительной","Стсатус текущего задания","Деталей на задании","Время выполнения задания","Время начала задания","Автостарт для отладки","Кол-во выполнений для отладки"};
+       V.FIELD= new String[]{"taskp","code_op","name_op","status_run_name","time_run_op","eq_source","eq_target","code_op_tr","name_op_tr","status_run_tr_name","time_run_op_tr","id_type_op","name_type_op","status_run_tr","status_run","count_det","time_run","time1","auto_start","count_run"};
+       V.FSIZE= new int[]{56,62,277,136,70,58,57,60,258,143,67,37,90,60,60,50,78,124,80,80};
     }
     
    @Override
@@ -145,10 +145,10 @@ public e_taskp() {
            A.CLOSE(AL);
            return;
        }
-       if ("B0".equals(name)) {//по операциям
+       if ("B0new".equals(name)) {//по операциям
            DEPLOY(AL1);
        }
-         if ("B0old".equals(name)) {//по операциям
+         if ("B0".equals(name)) {//по операциям
           String AL="UD_TASK_OP";
           String  WHERE ="";
             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
