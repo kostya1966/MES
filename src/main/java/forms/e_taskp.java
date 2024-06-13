@@ -169,7 +169,7 @@ public e_taskp() {
           String taskp=  A.GETVALS(AL1+".taskp");
 
        if ("B1".equals(name)) {//
-         int opm=  P.MENU(new String[]{"<>Переставить тележку", "<>Закрытие всех заданий для тележек","Изменить автозапуск"}, B[1], new java.awt.Font("Arial", 1, 16));
+         int opm=  P.MENU(new String[]{"<>Переставить тележку", "<>Закрытие всех заданий для тележек","Изменить автозапуск","Обнулить счетчик выполнений заданий"}, B[1], new java.awt.Font("Arial", 1, 16));
            if (opm==0) {
                return ;
            }
@@ -186,10 +186,11 @@ public e_taskp() {
            return ;           
 */
              url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
-             String in="code=043&taskp="+taskp;
+             String in="code=04"+opm+"&taskp="+taskp;
              String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=043&taskp=4
              P.MESS(out); ;
-             QUERY_REC(G[0]);
+             //QUERY_REC(G[0]);
+              QUERY(G[0]);
              G[0].SETFOCUS();
 
            }
