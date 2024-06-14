@@ -6,8 +6,6 @@
 /log4j-application.log
 /st_zakaz_import.mem
 /SystemProperties.txt
-/Configs/
-/Config_MES.mem
 /d_task.mem
 /git_create.bat
 /KAFKA_TEST.MEM
@@ -21,4 +19,3 @@
 /script24.sql
 /st_zakaz_import.mem
 /SystemProperties.txt
-/Configs/
