@@ -78,7 +78,7 @@ public e_eq() {
     @Override
     public void LOC_ABOUT() {//Расположение объектов относительно друг друга
       if (G[0].SCROLL!=null) {
-            G[0].SCROLL.setBounds(1, 1, this.getWidth()/10*10, (this.getHeight()-30));
+            G[0].SCROLL.setBounds(1, 1, this.getWidth()/10*10, (this.getHeight()-80));
         }        
       if (G[1].SCROLL!=null) {
             G[1].SCROLL.setBounds(G[0].SCROLL.getX()+G[0].SCROLL.getWidth(), 1, this.getWidth()/10*0, (this.getHeight()-80));
