@@ -29,7 +29,8 @@ public e_taskp() {
      B[6] =P.addobjB(this, "B6", "ЛОГ выполнения", "Просмотр лога выполнения ткущего задания на текущий момент времени");
 
         CH[0] = P.addobjCH(this, "CH0", "Текущие задания");     //
-     
+        CH[1] = P.addobjCH(this, "CH1", "Фильтр");     //
+
      G[0] =P.addobjG(this,AL1,1,1,880, 500); 
      B[0].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
     // B[1].setEnabled(false);
@@ -53,19 +54,25 @@ public e_taskp() {
     }
    @Override
     public  void PREV_INITCOLUMN(Gridr GRID) {//Формирование массива для таблицы шапки и колонок , если несколько то по имени таблицы
-       V.CAPTION= new String[]{"Номер задания ПФ","Код тех. операции","Название тех. операции","Статус выполнения","Время тех. операции","Ид. ячейки отправителя","Ид. ячейки получателя","Код лог.","Название логистической операции","Статус выполнения лог.","Время лог. операции","Код типа операции","Название типа операции","Стаутус ТО предварительной","Стсатус текущего задания","Деталей на задании","Время выполнения задания","Время начала задания","Автостарт для отладки","Кол-во выполнений для отладки"};
-       V.FIELD= new String[]{"taskp","code_op","name_op","status_run_name","time_run_op","eq_source","eq_target","code_op_tr","name_op_tr","status_run_tr_name","time_run_op_tr","id_type_op","name_type_op","status_run_tr","status_run","count_det","time_run","time1","auto_start","count_run"};
-       V.FSIZE= new int[]{56,62,277,136,70,58,57,60,258,143,67,37,90,60,60,50,78,124,80,80};
+       V.CAPTION= new String[]{"Номер задания ПФ","Код тех. операции","Название тех. операции","Статус выполнения","Время тех. операции","Ид. ячейки отправителя","Ид. ячейки получателя","Код лог.","Название логистической операции","Статус выполнения лог.","Время лог. операции","Код типа операции","Название типа операции","Стаутус ТО предварительной","Стсатус текущего задания","Деталей на задании","Время выполнения задания","Время начала задания","Автостарт для отладки","Кол-во выполнений для отладки","Фильтр"};
+       V.FIELD= new String[]{"taskp","code_op","name_op","status_run_name","time_run_op","eq_source","eq_target","code_op_tr","name_op_tr","status_run_tr_name","time_run_op_tr","id_type_op","name_type_op","status_run_tr","status_run","count_det","time_run","time1","auto_start","count_run","filter"};
+       V.FSIZE= new int[]{56,62,277,136,70,58,57,60,258,143,67,37,90,60,60,50,78,124,80,80,60};
     }
     
    @Override
     public  String PREV_QUERY(Gridr GRID) {//Формирование строки запроса
-        
-    if (CH[0].GETVALUE()) { //если включили
-    V.SELE="SELECT *  FROM d_taskp1_v WHERE status_run<9 order by taskp desc "; //для не законченных
-    }else {
-    V.SELE="SELECT *  FROM d_taskp1_v  order by taskp desc LIMIT 99"; //для  законченных
-            }
+     String WHERE="";
+    if (CH[0].GETVALUE()) { //если включили только рабочие
+        WHERE = WHERE + " AND ((status_run<9 AND status_run_tr<9) OR ((status_run=13 OR status_run_tr=13) AND extract(hour from now()-date_s)<24))";
+    }
+       if (CH[1].GETVALUE()) { //если включили только рабочие
+           WHERE = WHERE + " AND (filter=0)";
+       }
+
+    if (!WHERE.isEmpty()) {
+        WHERE=" WHERE "+WHERE.substring(5);
+    }
+    V.SELE="SELECT *  FROM d_taskp1_v "+WHERE+"  order by taskp desc LIMIT 210"; //для  законченных
     return V.SELE;
   }
 
@@ -106,6 +113,7 @@ public e_taskp() {
      locate(B[5],B[4],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;  
      locate(CH[0],B[5],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
      locate(B[6],CH[0],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
+     locate(CH[1],B[6],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
 
     }
     
@@ -169,24 +177,13 @@ public e_taskp() {
           String taskp=  A.GETVALS(AL1+".taskp");
 
        if ("B1".equals(name)) {//
-         int opm=  P.MENU(new String[]{"<>Переставить тележку", "<>Закрытие всех заданий для тележек","Изменить автозапуск","Обнулить счетчик выполнений заданий"}, B[1], new java.awt.Font("Arial", 1, 16));
+         int opm=  P.MENU(new String[]{"<>Переставить тележку", "<>Закрытие всех заданий для тележек"
+                 ,"Изменить автозапуск","Обнулить счетчик выполнений заданий","Изменить фильтр"}, B[1], new java.awt.Font("Arial", 1, 16));
            if (opm==0) {
                return ;
            }
-/*
-           String p1="",in="";
-           if (opm==1) {
-            in="code=06";
-           }
-           if (opm==2) {
-            in="code=07";
-           }
-           String out=P.WEB_GET(url+in,"","");
-           P.MESS(out); ;
-           return ;           
-*/
              url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
-             String in="code=04"+opm+"&taskp="+taskp;
+             String in="code=S"+opm+"&taskp="+taskp;
              String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=043&taskp=4
              P.MESS(out); ;
              //QUERY_REC(G[0]);
@@ -291,7 +288,7 @@ public e_taskp() {
            }
 
          
-        if ("CH0".equals(name)) {//Включить 
+        if ("CH0".equals(name)||"CH1".equals(name)) {//Включить
             QUERY(G[0]);             
             G[0].SETFOCUS();            
         }

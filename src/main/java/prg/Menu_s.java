@@ -55,24 +55,29 @@ public class Menu_s extends MenuMain {
         if ((par+".4").equals(key)) {            P.DOFORM("err"); }
 
         par="4";
+        i=0;
+        i++;
         ADDLIST(par, "Сервис-Настройка");
-        ADDLIST(par+".1", "Настройка конфигурации системы");//
-        if ((par+".1").equals(key)) {            P.DOFORM("CONFIG"); }
-        ADDLIST(par+".2", "Настройка пользователей",3);//
-        if ((par+".2").equals(key)) {            P.DOFORM("users");       }
-/*
-        ADDLIST(par+".3", "Настройка окружения",3);//
-        if ((par+".3").equals(key)) {            P.DOFORM("Config_MES");       }
-*/
-        ADDLIST(par+".3", "Локальные настройки приложения",3);
-        if ((par+".3").equals(key)) {            P.DOFORM("ConfigLoc"); }
-
-        ADDLIST(par+".4", "Тест MQTT",3);
-        if ((par+".4").equals(key)) {            P.DOFORM("MQTT_TEST"); }
-        ADDLIST(par+".5", "Тест KAFKA",3);
-        if ((par+".5").equals(key)) {            P.DOFORM("KAFKA_TEST"); }
-        ADDLIST(par+".6", "Загрузка обновления для текущего ПО",3);
-        if ((par+".6").equals(key)) {            P.DOFORM("RI_PROJECT_STORAGE"); }
+        ADDLIST(par+"."+i, "Настройка конфигурации системы");//
+        if ((par+"."+i).equals(key)) {            P.DOFORM("CONFIG"); }
+        i++;
+        ADDLIST(par+"."+i, "Настройка пользователей",3);//
+        if ((par+"."+i).equals(key)) {            P.DOFORM("users");       }
+        i++;
+        ADDLIST(par+"."+i, "Настройка окружения MES",3);//
+        if ((par+"."+i).equals(key)) {            P.DOFORM("Config_MES");       }
+        i++;
+        ADDLIST(par+"."+i, "Локальные настройки приложения",3);
+        if ((par+"."+i).equals(key)) {            P.DOFORM("ConfigLoc"); }
+        i++;
+        ADDLIST(par+"."+i, "Тест MQTT",3);
+        if ((par+"."+i).equals(key)) {            P.DOFORM("MQTT_TEST"); }
+        i++;
+        ADDLIST(par+"."+i, "Тест KAFKA",3);
+        if ((par+"."+i).equals(key)) {            P.DOFORM("KAFKA_TEST"); }
+        i++;
+        ADDLIST(par+"."+i, "Загрузка обновления для текущего ПО",3);
+        if ((par+"."+i).equals(key)) {            P.DOFORM("RI_PROJECT_STORAGE"); }
 
         ADDLIST("9", "Выход ALT-F4",1);
         if ("9".equals(key)) {

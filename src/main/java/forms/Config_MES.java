@@ -25,11 +25,13 @@ public class Config_MES extends Formr {
         int i=-1;
 
         L[i+1] = P.addobjL(this, "L"+(i+1), "Номер конфигурации: "); L[i+1].SETICON(); //0
-        F[i+1] = P.addobjF(this, "F"+(i+1), VMES.idConfig, 50, 30); F[i+1].SETREADONLY(true);
+        F[i+1] = P.addobjF(this, "F"+(i+1), Var_Apl.idConfig, 50, 30); F[i+1].SETREADONLY(true);
+/*
         L[i+2] = P.addobjL(this, "L"+(i+2), "Вызов формы на входе: ");//1
         F[i+2] = P.addobjF(this, "F"+(i+2), VMES.DO_FORM, 150, 30);
         L[i+3] = P.addobjL(this, "L"+(i+3), "Размер шрифта меню: ");//2
         F[i+3] = P.addobjF(this, "F"+(i+3), FF.STR(V.FONT_MENU), 40, 30);
+*/
 
         
 
@@ -46,7 +48,7 @@ public class Config_MES extends Formr {
     @Override
     public void LOC_ABOUT() {
           LOCOBJR=null; LOCOBJD=null; int xy=10;
-         for (int i=0;i<3;i++) {
+         for (int i=0;i<1;i++) {
            locd(L[i],xy);  locr(F[i],0) ; 
          }
         locate(B[0], null, V.LOC_LEFT, V.LOC_SPACE, null, V.LOC_DOWN, V.LOC_SPACE);
@@ -64,12 +66,16 @@ public class Config_MES extends Formr {
     public void CLICK_ALL(String name) {
         if ("bok".equals(name)) {
             //сохранение в файле
-        VMES.idConfig=GETF("F0").getText();
+        //VMES.idConfig=GETF("F0").getText();
+            Var_Apl.idConfig=GETF("F0").getText();
+/*
         VMES.DO_FORM=GETF("F1").getText();
         V.FONT_MENU=FF.VAL(GETF("F2").getText() );
-        VMES.SAVE_FILE_MES();
+*/
+        //VMES.SAVE_FILE_MES();
+           Var_Apl.SAVE_FILE_APL(0);
         //P.MESS("Сохранено. Для вступления в силу перегрузите приложение.");
-                MES.run_start(); //применить
+           MES.run_start(); //применить
         this.DESTROY();
         }
         if ("besc".equals(name)) {

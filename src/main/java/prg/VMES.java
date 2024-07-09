@@ -14,13 +14,13 @@ import java.util.Map;
 //import com.lacit.aplclass.Kafka;
 
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-
+//НЕ ИСПОЛЬЗУЕТСЯ НУЖНО Var_Apl
 /**
  *
  * @author rkv
  */
 public class VMES {
-public static  String idConfig ="1"; //ИДЕНТИЦИКАТОР ТЕКУЩЕЙ НАСТРОЙКИ 
+public static  String idConfig ="1"; //ИДЕНТИЦИКАТОР ТЕКУЩЕЙ НАСТРОЙКИ
 public static  String DO_FORM =""; //  ВЫЗОВ ФОРМЫ ПРИ ЗАПУСКЕ
 public static  String MES_FILE ="Config_MES.mem"; //  ВЫЗОВ ФОРМЫ ПРИ ЗАПУСКЕ
 public static Menu_s _MENU;  //Основное меню
