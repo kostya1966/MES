@@ -3,7 +3,9 @@ import elements.*;
 import prg.A;
 import prg.P;
 import prg.V;
-    
+
+import java.awt.*;
+
 public class e_eq extends Formr {
  private final String AL0="e_eq";
  private final String AL1="e_eq_op";
@@ -137,8 +139,32 @@ public e_eq() {
         }
         
     }
-    
-    
+
+    //изменение цвета в зависимости от условия
+    @Override
+    public Color DYNAMIC_CELL(Gridr grid, Component cell, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+        String name=grid.FIELD[column - 1];
+        if ((grid.getName().equals(AL0)  && ( name.equals("taskp")
+                || name.equals("error")
+        )) ){ //
+            int taskp = A.GETVALN( AL0 + ".taskp", row + 1);
+            int error = A.GETVALN( AL0 + ".error", row + 1);
+
+            Color color = new Color(255, 255, 255);
+            if ((name.equals("taskp") && taskp>0)
+            ) {
+                color = new Color(0, 255, 0); //
+            }
+            if ((name.equals("taskp") && error>0)){
+            color = new Color(255, 0, 0);
+            }
+
+              //  color = new Color(255, 255, 0); // желтый
+            return color;
+        }
+        return null;
+    }
+
     
     
     
