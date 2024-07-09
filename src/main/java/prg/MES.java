@@ -33,8 +33,8 @@ public  class MES {
         //**********************************************
         V.ARM=8;  //
         V.TITLE = "Сервис для MES-Планировщик ";
-        V.VER = 1.17;
-        V.NVER= V.TITLE + FF.STR(V.VER)+ " от 13.06.2024г.";
+        V.VER = 1.18;
+        V.NVER= V.TITLE + FF.STR(V.VER)+ " от 09.07.2024г.";
         V.VER_INFO=" Разработчик ООО 'Лацит'\n   ";
         V.PROGRAMM = "SERVICES";
         V.VER_CHANGE="";
@@ -68,7 +68,7 @@ public  class MES {
 
     }
     public static boolean run_start() {
-        VMES.RESTORE_FILE_MES(); ; //ОБЩИЕ НАСТРОЙКИ
+        //VMES.RESTORE_FILE_MES(); ; //ОБЩИЕ НАСТРОЙКИ
         Open.CONFIG();
 /*
         V.MENU_ITEMS1.clear();

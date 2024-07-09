@@ -17,13 +17,13 @@ public e_eq() {
     //P.WRITE_INFO("Сообщение в инфопанели");        
         B[32] = P.addobjB(this, "B32", "Выбрать текущее значение", "Занести значение текущей записи в поле ввода"); //добавляем кнопку выбора текущей записи и закрытия формы
         B[32].setVisible(SPR); // если не справочник-выбора занчит не из поля ввода , значит невидимая
-     B[0] =P.addobjB(this, "B0", "Кнопка 1", "Описание работы кнопки 1"); 
-     B[1] =P.addobjB(this, "B1", "Кнопка 2", "Описание работы кнопки 2"); 
-     G[0] =P.addobjG(this,AL0,1,1,880, 500); 
+     B[0] =P.addobjB(this, "B0", "Кнопка 1", "Описание работы кнопки 1");
+     B[1] =P.addobjB(this, "B1", "Сервисные функции", "Дополнительные функции управления оборудованием");
+        G[0] =P.addobjG(this,AL0,1,1,880, 500);
      G[1] =P.addobjG(this,AL1,1,1,880, 500); 
      
      B[0].setVisible(false); // при создании кода программно 
-     B[1].setVisible(false); // при создании кода программно
+    // B[1].setVisible(false); // при создании кода программно
     }
     
    @Override
@@ -81,7 +81,7 @@ public e_eq() {
             G[0].SCROLL.setBounds(1, 1, this.getWidth()/10*10, (this.getHeight()-30));
         }        
       if (G[1].SCROLL!=null) {
-            G[1].SCROLL.setBounds(G[0].SCROLL.getX()+G[0].SCROLL.getWidth(), 1, this.getWidth()/10*0, (this.getHeight()-30));
+            G[1].SCROLL.setBounds(G[0].SCROLL.getX()+G[0].SCROLL.getWidth(), 1, this.getWidth()/10*0, (this.getHeight()-80));
         }        
       
      locate(B[0],null,V.LOC_LEFT,0,G[1].SCROLL,V.LOC_DOWN,0) ;  
@@ -114,7 +114,22 @@ public e_eq() {
     
    @Override
     public void CLICK_ALL(String name) {//нажатие мышки на объекты формы
-         if ("B0".equals(name)) {//Для кнопки BO
+         if ("B1".equals(name)) {//Для кнопки B1 сервисные функции
+             if ("B1".equals(name)) {//
+                 String eq_id=A.GETVALS(AL0+".eq_id");
+                 int opm=  P.MENU(new String[]{"Изменить статус ошибки"}, B[1], new java.awt.Font("Arial", 1, 16));
+                 if (opm==0) {
+                     return ;
+                 }
+                 String url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
+                 String in="code=E"+opm+"&eq_id="+eq_id;
+                 String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=E01&eq_id=4
+                 P.MESS(out); ;
+                 //QUERY_REC(G[0]);
+                 QUERY(G[0]);
+                 G[0].SETFOCUS();
+
+             }
            }
         if ("B32".equals(name)) {//Для кнопки B32 при вызове как справочник для выбора значений
             V.PARAMOT = new String[]{"OK"};
