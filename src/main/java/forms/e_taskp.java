@@ -158,15 +158,15 @@ public e_taskp() {
            DEPLOY(AL1);
        }
          if ("B0".equals(name)) {//по операциям
-          String AL="UD_TASK_OP";
-          String  WHERE ="";
-            WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
-            V.SELE = "";
-            V.SELE = "SELECT A.* \n" ;
+             String  WHERE ="";
+             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
+             String AL="UD_TASK_OP";
+             V.SELE = "";
+             V.SELE = "SELECT A.* \n" ;
              V.SELE=V.SELE+"FROM d_taskp4_v A"+"\n";
              V.SELE=V.SELE+"WHERE  "+WHERE+"  \n";             
              V.SELE=V.SELE+"ORDER BY npp,code_op "+"\n";             
-         FF._CLIPTEXT(V.SELE);
+        // FF._CLIPTEXT(V.SELE);
          P.SQLEXECT(V.SELE, AL);
                 boolean tf=P.DOVIEW(AL, " ДАННЫЕ ПО ЗАДАНИЮ "+A.GETVALS(AL1+".taskp")
                         ,"№ п.п.","Код операции","Название операции","Тип операции","Кол-во деталей","Время начала","Время окончания","Время выполнения","Ид. ячейки отправителя","Ид. ячейки получателя","Статус","Номер  статуса отправителя","Название  статуса отправителя","Номер  статуса получателя","Название  статуса получателя"
@@ -232,23 +232,30 @@ public e_taskp() {
             G[0].SETFOCUS();  
             return;
            }
-         if ("B3".equals(name)) {//
-/*             
-          if (P.MESSYESNO("Закрыть как выполненную операцию "+code_op+" по заданию "+taskp+" ?")!=0) {
-              return ;
-          }
-*/
-          int  opm1=  P.MENU(new String[]{"Завершить технологическую "+code_op+"-"+A.GETVALS(AL1+".name_op")
-                    , "Завершить транспортную "+code_op_tr+"-"+A.GETVALS(AL1+".name_op_tr")}, B[2], new java.awt.Font("Arial", 1, 16));
-           if (opm1==0) {
-               return ;
-           }
-           String p1="";
-          if (opm1==1) {
+         if ("B3".equals(name)) {//ЗАКРЫТИЕ ОПЕРАЦИИ
+             String  WHERE ="";
+             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") +" AND not time1 is null AND time2 is null";
+             String AL="UD_TASK_OP";
+             V.SELE = "";
+             V.SELE = "SELECT A.* \n" ;
+             V.SELE=V.SELE+"FROM d_taskp4_v A"+"\n";
+             V.SELE=V.SELE+"WHERE  "+WHERE+"  \n";
+             V.SELE=V.SELE+"ORDER BY npp,code_op "+"\n";
+             // FF._CLIPTEXT(V.SELE);
+             P.SQLEXECT(V.SELE, AL);
+             boolean tf=P.DOVIEW(AL, " ДАННЫЕ ПО ЗАДАНИЮ "+A.GETVALS(AL1+".taskp")
+                     ,"№ п.п.","Код операции","Название операции","Тип операции","Кол-во деталей","Время начала","Время окончания","Время выполнения","Ид. ячейки отправителя","Ид. ячейки получателя","Статус","Номер  статуса отправителя","Название  статуса отправителя","Номер  статуса получателя","Название  статуса получателя"
+                     ,"npp","code_op","name_op","name_type_op","count_det","time1","time2","time_run","eq_source","eq_target","status_run_name","state_id_source","state_name_source","state_id_target","state_name_target"
+                     ,30,70,463,93,52,133,134,50,50,50,120,50,120,50,120);
+             if ((V.PARAMOT == null || V.PARAMOT[0].equals("F"))) {
+                 return;
+             }
+              code_op=  A.GETVALS(AL+".code_op");
+              id_type_op=  A.GETVALN(AL+".id_type_op");
+              id_taskp4=  A.GETVALN(AL+".id_taskp4");
+
+             String p1="";
            p1="003~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op+"~"+id_taskp4 ;                    //002~1~347~10005
-          } else{
-           p1="0032~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op_tr+"~"+id_taskp4_tr ;                    //002~1~347~10005
-          }
            String in="code=045&p1="+p1;
            String out=P.WEB_GET(url+in,"","");
            P.MESS(out); ;
