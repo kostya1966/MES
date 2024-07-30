@@ -157,7 +157,7 @@ public e_taskp() {
        if ("B0new".equals(name)) {//по операциям
            DEPLOY(AL1);
        }
-         if ("B0".equals(name)) {//по операциям
+         if ("B0".equals(name)) {//показать по операциям
              String  WHERE ="";
              WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
              String AL="UD_TASK_OP";
@@ -177,7 +177,7 @@ public e_taskp() {
           String url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/MES_R?" ;
           String taskp=  A.GETVALS(AL1+".taskp");
 
-       if ("B1".equals(name)) {//
+       if ("B1".equals(name)) {//сервисные функции
          int opm=  P.MENU(new String[]{"<>Переставить тележку", "<>Закрытие всех заданий для тележек"
                  ,"Изменить автозапуск","Обнулить счетчик выполнений заданий","Изменить фильтр"}, B[1], new java.awt.Font("Arial", 1, 16));
            if (opm==0) {
@@ -212,12 +212,14 @@ public e_taskp() {
            if (opm1==0) {
                return ;
            }
+/*
           int koef=1; String p1="";
           if (opm1==2) { //ЕСЛИ ТРАНСПОРТННАЯ
            int opm2=  P.MENU(new String[]{"Полная операция", "Только выгрузка"}, B[2], new java.awt.Font("Arial", 1, 16));
            if (opm2==0) {
                return ;
            }
+
            if (opm2==2) {
                koef=-1;
            }
@@ -226,8 +228,11 @@ public e_taskp() {
             p1="002~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op+"~"+koef+"~"+id_taskp4;                     //
           }
            String in="code=045&p1="+p1;
-           String out=P.WEB_GET(url+in,"","");
-             P.MESS(out); ;
+*/
+              url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
+              String in="code=045&id_taskp4="+id_taskp4;
+              String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=045&id_taskp4=4   закрытие  оапераппции
+             P.MESS(out);
              QUERY(G[0]);
             G[0].SETFOCUS();  
             return;
@@ -254,10 +259,15 @@ public e_taskp() {
               id_type_op=  A.GETVALN(AL+".id_type_op");
               id_taskp4=  A.GETVALN(AL+".id_taskp4");
 
-             String p1="";
+/*
+           String p1="";
            p1="003~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op+"~"+id_taskp4 ;                    //002~1~347~10005
            String in="code=045&p1="+p1;
            String out=P.WEB_GET(url+in,"","");
+*/
+             url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
+             String in="code=046&id_taskp4="+id_taskp4;
+             String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=046&id_taskp4=4   закрытие  оапераппции
            P.MESS(out); ;
            QUERY(G[0]);
            G[0].SETFOCUS();            
