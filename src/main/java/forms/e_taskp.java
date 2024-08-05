@@ -64,7 +64,7 @@ public e_taskp() {
      String WHERE="";
     if (CH[0].GETVALUE()) { //если включили только рабочие
         WHERE = WHERE + " AND ((status_run<9 AND status_run_tr<9) OR ((status_run=13 OR status_run_tr=13)" +
-                " AND date_part('epoch'::text, now()-date_s)/3600<24))";
+                " AND date_part('epoch'::text, now()-time1)/3600<24))";
     }
        if (CH[1].GETVALUE()) { //если включили только рабочие
            WHERE = WHERE + " AND (filter=0)";
