@@ -78,7 +78,9 @@ public class Menu_s extends MenuMain {
         i++;
         ADDLIST(par+"."+i, "Загрузка обновления для текущего ПО",3);
         if ((par+"."+i).equals(key)) {            P.DOFORM("RI_PROJECT_STORAGE"); }
-
+        i++;
+        ADDLIST(par+"."+i, "Планировщик заданий",3);
+        if ((par+"."+i).equals(key)) {            P.DOFORM("RI_JOB_METOD"); }
         ADDLIST("9", "Выход ALT-F4",1);
         if ("9".equals(key)) {
             P.SYSTEM_EXIT();
