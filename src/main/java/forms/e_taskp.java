@@ -202,34 +202,28 @@ public e_taskp() {
           int id_taskp4_tr=  A.GETVALN(AL1+".id_taskp4_tr"); 
          
          if ("B2".equals(name)) {//
-/*             
-          if (P.MESSYESNO("Перезапустить операцию "+code_op+" по заданию "+taskp+" ?")!=0) {
-              return ;
-          }
-  */
-          int  opm1=  P.MENU(new String[]{"Перезапустить технологическую "+A.GETVALS(AL1+".code_op")+"-"+A.GETVALS(AL1+".name_op")
-                    , "Перезапустить транспортную "+A.GETVALS(AL1+".code_op_tr")+"-"+A.GETVALS(AL1+".name_op_tr")}, B[2], new java.awt.Font("Arial", 1, 16));
-           if (opm1==0) {
-               return ;
-           }
-/*
-          int koef=1; String p1="";
-          if (opm1==2) { //ЕСЛИ ТРАНСПОРТННАЯ
-           int opm2=  P.MENU(new String[]{"Полная операция", "Только выгрузка"}, B[2], new java.awt.Font("Arial", 1, 16));
-           if (opm2==0) {
-               return ;
-           }
+             String  WHERE ="";
+             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
+             String AL="UD_TASK_OP";
+             V.SELE = "";
+             V.SELE = "SELECT A.* \n" ;
+             V.SELE=V.SELE+"FROM d_taskp4_v A"+"\n";
+             V.SELE=V.SELE+"WHERE  "+WHERE+"  \n";
+             V.SELE=V.SELE+"ORDER BY npp,code_op "+"\n";
+             // FF._CLIPTEXT(V.SELE);
+             P.SQLEXECT(V.SELE, AL);
+             boolean tf=P.DOVIEW(AL, " ДАННЫЕ ПО ЗАДАНИЮ "+A.GETVALS(AL1+".taskp")
+                     ,"№ п.п.","Код операции","Название операции","Тип операции","Кол-во деталей","Время начала","Время окончания","Время выполнения","Ид. ячейки отправителя","Ид. ячейки получателя","Статус","Номер  статуса отправителя","Название  статуса отправителя","Номер  статуса получателя","Название  статуса получателя"
+                     ,"npp","code_op","name_op","name_type_op","count_det","time1","time2","time_run","eq_source","eq_target","status_run_name","state_id_source","state_name_source","state_id_target","state_name_target"
+                     ,30,70,463,93,52,133,134,50,50,50,120,50,120,50,120);
+             if ((V.PARAMOT == null || V.PARAMOT[0].equals("F"))) {
+                 return;
+             }
+             code_op=  A.GETVALS(AL+".code_op");
+             id_type_op=  A.GETVALN(AL+".id_type_op");
+             id_taskp4=  A.GETVALN(AL+".id_taskp4");
 
-           if (opm2==2) {
-               koef=-1;
-           }
-            p1="0022~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op_tr+"~"+koef+"~"+id_taskp4_tr;                     // если транспортная
-          } else {
-            p1="002~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op+"~"+koef+"~"+id_taskp4;                     //
-          }
-           String in="code=045&p1="+p1;
-*/
-              url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
+             url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
               String in="code=045&id_taskp4="+id_taskp4;
               String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=045&id_taskp4=4   закрытие  оапераппции
              P.MESS(out);
