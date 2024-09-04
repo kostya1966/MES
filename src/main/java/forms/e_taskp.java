@@ -73,7 +73,7 @@ public e_taskp() {
     if (!WHERE.isEmpty()) {
         WHERE=" WHERE "+WHERE.substring(5);
     }
-    V.SELE="SELECT *  FROM d_taskp1_v "+WHERE+"  order by date_s desc LIMIT 210"; //для  законченных
+    V.SELE="SELECT A.*,get_name_op_taskp(taskp) as name_op_full,get_status_run_name_taskp(taskp) as status_run_name_full  FROM d_taskp1_v A"+WHERE+"  order by date_s desc LIMIT 210"; //для  законченных
     return V.SELE;
   }
 

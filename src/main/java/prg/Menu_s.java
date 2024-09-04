@@ -44,6 +44,8 @@ public class Menu_s extends MenuMain {
         if ((par+".6").equals(key)) {            P.DOFORM("log_taskp"); }
         ADDLIST(par+".7", "Лог статуса задания для оборудования");//
         if ((par+".7").equals(key)) {            P.DOFORM("log_task_id"); }
+        ADDLIST(par+".8", "Текущее выполнение заданий (новый вариант) ");//
+        if ((par+".8").equals(key)) {            P.DOFORM("e_taskp_full"); }
 
         par="3";
         ADDLIST(par, "MES(управление)");
