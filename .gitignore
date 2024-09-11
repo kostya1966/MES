@@ -1,5 +1,6 @@
-**/Configs/
-/*.mem
+Configs/
+*.mem
+*.txt
 /git_create.bat
 /log4j-application.log
 /log4j-application.log.1
