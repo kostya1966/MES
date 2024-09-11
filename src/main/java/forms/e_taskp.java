@@ -305,7 +305,7 @@ public e_taskp() {
            }
 
          
-        if ("CH0".equals(name)||"CH1".equals(name)) {//Включить
+        if ("CH0".equals(name)||"CH1".equals(name)||"CH2".equals(name)) {//Включить
             QUERY(G[0]);             
             G[0].SETFOCUS();            
         }

@@ -26,8 +26,9 @@ public e_taskp_full() {
      B[5] =P.addobjB(this, "B5", "Перезапустить задание", "Инициализация задания для нового запуска (статус 0)");
      B[6] =P.addobjB(this, "B6", "ЛОГ выполнения", "Просмотр лога выполнения ткущего задания на текущий момент времени");
 
-        CH[0] = P.addobjCH(this, "CH0", "Текущие задания");     //
+        CH[0] = P.addobjCH(this, "CH0", "Текущие");     //
         CH[1] = P.addobjCH(this, "CH1", "Фильтр");     //
+        CH[2] = P.addobjCH(this, "CH2", "Сегодня");     //
 
      G[0] =P.addobjG(this,AL1,1,1,880, 500); 
      B[0].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
@@ -66,6 +67,9 @@ public e_taskp_full() {
     }
        if (CH[1].GETVALUE()) { //если включили только рабочие
            WHERE = WHERE + " AND (filter=0)";
+       }
+       if (CH[2].GETVALUE()) { //если включили только рабочие
+           WHERE = WHERE + " AND (CURRENT_DATE::date=time1::date)";
        }
 
     if (!WHERE.isEmpty()) {
@@ -113,6 +117,7 @@ public e_taskp_full() {
      locate(CH[0],B[5],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
      locate(B[6],CH[0],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
      locate(CH[1],B[6],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
+     locate(CH[2],CH[1],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
 
     }
     
@@ -297,8 +302,8 @@ public e_taskp_full() {
           
            }
 
-         
-        if ("CH0".equals(name)||"CH1".equals(name)) {//Включить
+
+       if ("CH0".equals(name)||"CH1".equals(name)||"CH2".equals(name)) {//Включить
             QUERY(G[0]);             
             G[0].SETFOCUS();            
         }
