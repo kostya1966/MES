@@ -236,7 +236,7 @@ public e_taskp_full() {
            }
          if ("B3".equals(name)) {//ЗАКРЫТИЕ ОПЕРАЦИИ
              String  WHERE ="";
-             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") +" AND not time1 is null AND time2 is null";
+             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") +" AND not time1 is null AND (time2 is null or status_run=13)";
              String AL="UD_TASK_OP";
              V.SELE = "";
              V.SELE = "SELECT A.* \n" ;
