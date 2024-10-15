@@ -130,8 +130,7 @@ public e_taskp_full() {
     public boolean ISEDIT(Gridr GRID, int col) {//Разрешение на корректуру колонки
              if (GRID.FIELD[col-1].contains("BIT_")   ) {
                 return false;
-            }
-        return super.ISEDIT(GRID, col); //по умолчанию запроещено false
+            }        return super.ISEDIT(GRID, col); //по умолчанию запроещено false
     }
       @Override
      public void CHANGERECNO(Gridr GRID,int row,int rec)   {//выполняется при изменении записи в гриде
