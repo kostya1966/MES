@@ -238,14 +238,14 @@ public e_taskp() {
            }
          if ("B3".equals(name)) {//ЗАКРЫТИЕ ОПЕРАЦИИ
              String  WHERE ="";
-             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") +" AND not time1 is null AND time2 is null";
+             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") +" AND not time1 is null AND (time2 is null or status_run=13)";
              String AL="UD_TASK_OP";
              V.SELE = "";
              V.SELE = "SELECT A.* \n" ;
              V.SELE=V.SELE+"FROM d_taskp4_v A"+"\n";
              V.SELE=V.SELE+"WHERE  "+WHERE+"  \n";
              V.SELE=V.SELE+"ORDER BY npp,code_op "+"\n";
-             // FF._CLIPTEXT(V.SELE);
+           //   FF._CLIPTEXT(V.SELE);
              P.SQLEXECT(V.SELE, AL);
              boolean tf=P.DOVIEW(AL, " ДАННЫЕ ПО ЗАДАНИЮ "+A.GETVALS(AL1+".taskp")
                      ,"№ п.п.","Код операции","Название операции","Тип операции","Кол-во деталей","Время начала","Время окончания","Время выполнения","Ид. ячейки отправителя","Ид. ячейки получателя","Статус","Номер  статуса отправителя","Название  статуса отправителя","Номер  статуса получателя","Название  статуса получателя"
