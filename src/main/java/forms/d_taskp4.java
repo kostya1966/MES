@@ -6,7 +6,7 @@ import prg.P;
 import prg.V;
 
 public class d_taskp4 extends Formr {
-    private final String AL1="d_taskp_run";
+    private final String AL1="d_taskp_run_full";
     private final int taskp=A.GETVALN(AL1,"taskp");
     private final String AL2="d_taskp4"+taskp;
 
