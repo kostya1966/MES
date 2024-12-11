@@ -2,6 +2,7 @@ package prg;
 
 import java.awt.*;
 /*
+git rm -r --cached Configs/
  */
 
 

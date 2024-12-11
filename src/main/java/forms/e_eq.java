@@ -119,7 +119,9 @@ public e_eq() {
          if ("B1".equals(name)) {//Для кнопки B1 сервисные функции
              if ("B1".equals(name)) {//
                  String eq_id=A.GETVALS(AL0+".eq_id");
-                 int opm=  P.MENU(new String[]{"Изменить статус ошибки","Обнулить задание","Обнулить счетчик операций"}, B[1], new java.awt.Font("Arial", 1, 16));
+                 String eq_type=A.GETVALS(AL0+".eq_type");
+                 int opm=  P.MENU(new String[]{"Изменить статус ошибки","Обнулить задание"
+                         ,"Обнулить счетчик операций для "+eq_id,"Обнулить счетчик операций для группы "+eq_type}, B[1], new java.awt.Font("Arial", 1, 16));
                  if (opm==0) {
                      return ;
                  }
