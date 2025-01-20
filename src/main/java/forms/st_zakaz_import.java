@@ -189,17 +189,18 @@ int i=-1;
         if (GRID.getName().equals(AL0)) {
             V.SELE = "SELECT A.DATED,COUNT(DISTINCT A.orders) AS KOLZ,COUNT(DISTINCT A.part) AS KOLP,SUM(A.count) AS KOL\n" +
                       "FROM d_task A\n" +
-                      "WHERE  "+WHERE+"  \n"+             
+                   //   "WHERE  "+WHERE+"  \n"+
                        "GROUP BY A.DATED ORDER BY A.DATED DESC";
         }
         if (GRID.getName().equals(AL1)) {
-            WHERE =WHERE +" AND A.DATED="+A.GETVALSQL(AL0+".DATED") ;
+            //WHERE =WHERE +" AND A.DATED="+A.GETVALSQL(AL0+".DATED") ;
+            WHERE ="  A.DATED="+A.GETVALSQL(AL0+".DATED") ;
             
             V.SELE = "SELECT 'F' AS BIT_SELE,A.DATED,A.ART,A.MODEL,A.SMENA,COUNT(DISTINCT A.orders) AS KOLZ,COUNT(DISTINCT A.part) AS KOLP,SUM(A.count) AS KOL\n" +
                       "FROM d_task A\n" +
                       "WHERE  "+WHERE+"  \n"+             
                        "GROUP BY A.DATED,A.ART,A.MODEL,A.SMENA";
-            
+
 //          FF._CLIPTEXT(V.SELE);
              
         }
@@ -207,8 +208,8 @@ int i=-1;
             V.SELE = "";
             V.SELE = "SELECT 'F' AS BIT_SELE,A.DATED,A.ART,A.MODEL,A.SMENA,A.ORDERS,COUNT(DISTINCT A.part) AS KOLP,SUM(A.count) AS KOL \n" ;
              V.SELE=V.SELE+"FROM d_task A"+"\n";
-             V.SELE=V.SELE+"WHERE  "+WHERE+"  \n";             
-             V.SELE=V.SELE+" AND A.DATED="+A.GETVALSQL(AL0+".DATED")+" AND  A.ART="+A.GETVALSQL(AL1+".ART")+" AND A.MODEL="+A.GETVALSQL(AL1+".MODEL")+" AND A.SMENA="+A.GETVALSQL(AL1+".SMENA")+ "  \n";  //
+             //V.SELE=V.SELE+"WHERE  "+WHERE+"  AND \n";
+             V.SELE=V.SELE+" WHERE  A.DATED="+A.GETVALSQL(AL0+".DATED")+" AND  A.ART="+A.GETVALSQL(AL1+".ART")+" AND A.MODEL="+A.GETVALSQL(AL1+".MODEL")+" AND A.SMENA="+A.GETVALSQL(AL1+".SMENA")+ "  \n";  //
              V.SELE=V.SELE+"GROUP BY A.DATED,A.ART,A.MODEL,A.SMENA,A.ORDERS "+"\n";             
              V.SELE=V.SELE+"ORDER BY ORDERS  "+"\n";             
         }

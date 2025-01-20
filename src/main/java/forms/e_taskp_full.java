@@ -63,19 +63,20 @@ public e_taskp_full() {
      String WHERE="";
     if (CH[0].GETVALUE()) { //если включили только рабочие
         WHERE = WHERE + " AND ((status_run<9 AND status_run_tr<9) OR ((status_run=13 OR status_run_tr=13)" +
-                " AND date_part('epoch'::text, now()-time1)/3600<24))";
+                " OR date_part('epoch'::text, now()-date_s)/3600<24))";
     }
        if (CH[1].GETVALUE()) { //если включили только рабочие
            WHERE = WHERE + " AND (filter=0)";
        }
-       if (CH[2].GETVALUE()) { //если включили только рабочие
-           WHERE = WHERE + " AND (CURRENT_DATE::date=time1::date)";
+       if (CH[2].GETVALUE()) { //если включили только СЕГОДНЯШНИЕ
+           WHERE = WHERE + " AND (CURRENT_DATE::date=time1::date OR CURRENT_DATE::date=date_s::date)";
        }
 
     if (!WHERE.isEmpty()) {
         WHERE=" WHERE "+WHERE.substring(5);
     }
-    V.SELE="SELECT A.*,get_name_op_taskp(taskp) as name_op_full,get_status_run_name_taskp(taskp) as status_run_name_full  FROM d_taskp1_v A"+WHERE+"  order by date_s desc LIMIT 210"; //для  законченных
+    V.SELE="SELECT A.*,get_name_op_taskp(taskp) as name_op_full,get_status_run_name_taskp(taskp) as status_run_name_full " +
+            " FROM d_taskp1_v A"+WHERE+"  order by date_s desc LIMIT 300"; //для  законченных
     return V.SELE;
   }
 
