@@ -53,9 +53,9 @@ public e_taskp_full() {
     }
    @Override
     public  void PREV_INITCOLUMN(Gridr GRID) {//Формирование массива для таблицы шапки и колонок , если несколько то по имени таблицы
-       V.CAPTION= new String[]{"Номер задания ПФ","Название операций","Статус выполнения","Время начала задания","Время выполнения задания","Деталей на задании","Код тех. операции","Время тех. операции","Код лог.","Время лог. операции","Ид. ячейки отправителя","Ид. ячейки получателя","Код типа операции","Стаутус ТО предварительной","Автостарт для отладки","Кол-во выполнений для отладки","Фильтр","Стсатус текущего задания","Название типа операции"};
-       V.FIELD= new String[]{"taskp","name_op_full","status_run_name_full","time1","time_run","count_det","code_op","time_run_op","code_op_tr","time_run_op_tr","eq_source","eq_target","id_type_op","status_run_tr","auto_start","count_run","filter","status_run","name_type_op"};
-       V.FSIZE= new int[]{56,592,160,124,78,50,62,70,60,67,58,57,49,60,80,80,60,51,131};
+       V.CAPTION= new String[]{"ШК","Номер задания ПФ","Статус выполнения","Название операций","Время начала задания","Время выполнения задания","Деталей на задании","Код тех. операции","Время тех. операции","Код лог.","Время лог. операции","Ид. ячейки отправителя","Ид. ячейки получателя","Код типа операции","Стаутус ТО предварительной","Автостарт для отладки","Кол-во выполнений для отладки","Фильтр","Стсатус текущего задания","Название типа операции"};
+       V.FIELD= new String[]{"scan","taskp","status_run_name_full","name_op_full","time1","time_run","count_det","code_op","time_run_op","code_op_tr","time_run_op_tr","eq_source","eq_target","id_type_op","status_run_tr","auto_start","count_run","filter","status_run","name_type_op"};
+       V.FSIZE= new int[]{60,56,147,440,124,78,50,62,70,60,67,58,57,49,60,80,80,60,51,131};
     }
     
    @Override
@@ -256,12 +256,6 @@ public e_taskp_full() {
               id_type_op=  A.GETVALN(AL+".id_type_op");
               id_taskp4=  A.GETVALN(AL+".id_taskp4");
 
-/*
-           String p1="";
-           p1="003~"+V.MAC+"~"+idconfig+"~"+taskp+"~"+code_op+"~"+id_taskp4 ;                    //002~1~347~10005
-           String in="code=045&p1="+p1;
-           String out=P.WEB_GET(url+in,"","");
-*/
              url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
              String in="code=046&id_taskp4="+id_taskp4;
              String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=046&id_taskp4=4   закрытие  оапераппции
@@ -274,10 +268,6 @@ public e_taskp_full() {
           if (P.MESSYESNO("Исключить из обработки  задание "+taskp+" ? (поставить в ошибку 13))")!=0) {
               return ;
           }
-/*
-           String p1="004~"+V.MAC+"~"+idconfig+"~"+taskp ;                    //002~1~347
-           String in="code=045&p1="+p1;
-*/
            url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
            String in="code=041&taskp="+taskp;
            String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=041&taskp=4
@@ -289,10 +279,6 @@ public e_taskp_full() {
           if (P.MESSYESNO(" Инициализировать  и перезапустить задание "+taskp+" ?")!=0) {
               return ;
           }
-/*
-           String p1="005~"+V.MAC+"~"+idconfig+"~"+taskp ;                    //002~1~347
-           String in="code=045&p1="+p1;
-*/
              url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
              String in="code=042&taskp="+taskp;
            String out=P.WEB_GET(url+in,"","");  //http://172.31.1.90:8001/BACK?code=042&taskp=4
@@ -303,7 +289,7 @@ public e_taskp_full() {
            }
 
 
-       if ("CH0".equals(name)||"CH1".equals(name)||"CH2".equals(name)) {//Включить
+       if ("CH0".equals(name)||"CH1".equals(name)||"CH2".equals(name)) {//Включить выключить
             QUERY(G[0]);             
             G[0].SETFOCUS();            
         }
