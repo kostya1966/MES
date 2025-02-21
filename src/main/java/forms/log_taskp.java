@@ -63,7 +63,7 @@ public log_taskp() {
     if (!WHERE.isEmpty()) {
         WHERE=" WHERE "+FF.SUBSTR(WHERE,5);
     }
-     SELE="SELECT *  FROM log_taskp "+WHERE+" ORDER BY id DESC LIMIT 900";
+     SELE="SELECT *  FROM log_taskp "+WHERE+" ORDER BY id DESC LIMIT 9000";
      return SELE;
   }
     
