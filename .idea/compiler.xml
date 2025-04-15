@@ -7,10 +7,12 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="BaseLibRKV" />
         <module name="MES" />
-        <module name="BaseService" />
+        <module name="BaseLibRKV" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="BaseService" target="9" />
+    </bytecodeTargetLevel>
   </component>
 </project>
