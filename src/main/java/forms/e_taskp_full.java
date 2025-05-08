@@ -20,9 +20,10 @@ public e_taskp_full() {
 //     B[0] =P.addobjB(this, "B0", "Распределить", "Ручное предварительное распределение заданий и бронирование оборудования"); 
      B[0] =P.addobjB(this, "B0", "По тех.операциям задания", "Просмотре статусов операций по текущему заданию"); 
      B[1] =P.addobjB(this, "B1", "Сервисные функции", "Дополнительные функции управления оборудованием"); 
-     B[2] =P.addobjB(this, "B2", "Перезапустить операцию", "Перезапустить текущую операцию для текущего  задания"); 
-     B[3] =P.addobjB(this, "B3", "Завершить операцию", "Программно завершить текущую операцию для текущего  задания"); 
-     B[4] =P.addobjB(this, "B4", "Исключить  задание", "Программно завершить выполнение текущего задания (статус ошибка 13)"); 
+     B[2] =P.addobjB(this, "B2", "Функции по операциям", "Выбор операции, выбор и проведение действий по обработке текущей операции");
+     B[3] =P.addobjB(this, "B3", "Завершить операцию", "Программно завершить текущую операцию для текущего  задания");
+     B[3].setVisible(false);
+     B[4] =P.addobjB(this, "B4", "Исключить  задание", "Программно завершить выполнение текущего задания (статус ошибка 13)");
      B[5] =P.addobjB(this, "B5", "Перезапустить задание", "Инициализация задания для нового запуска (статус 0)");
      B[6] =P.addobjB(this, "B6", "ЛОГ выполнения", "Просмотр лога выполнения ткущего задания на текущий момент времени");
 
@@ -32,7 +33,6 @@ public e_taskp_full() {
 
      G[0] =P.addobjG(this,AL1,1,1,880, 500); 
      B[0].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
-    // B[1].setEnabled(false);
      B[2].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
      B[3].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
      B[4].setEnabled(V.USER_ADMIN>=3 || P.VALID_MENUD("102"));
@@ -203,10 +203,22 @@ public e_taskp_full() {
           int idconfig=  A.GETVALN("CONFIG.id"); 
           int id_taskp4=  A.GETVALN(AL1+".id_taskp4"); 
           int id_taskp4_tr=  A.GETVALN(AL1+".id_taskp4_tr"); 
-         
+         //Операции над операциями
          if ("B2".equals(name)) {//
+             String[] mopm=new String[]{"Перезапустить операцию", "Завершить операцию","Продолжить операцию"};
+             int opm=  P.MENU(mopm, B[2], new Font("Arial", 1, 16));
+             if (opm==0) {
+                 return ;
+             }
              String  WHERE ="";
-             WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
+             String in="";
+             if (opm==1||opm==3) { // перезапустить операцыию
+                 WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
+             }
+             if (opm==2) { // перезапустить операцыию
+                 WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") +" AND not time1 is null AND (time2 is null or status_run=13)";
+             }
+
              String AL="UD_TASK_OP";
              V.SELE = "";
              V.SELE = "SELECT A.* \n" ;
@@ -215,19 +227,26 @@ public e_taskp_full() {
              V.SELE=V.SELE+"ORDER BY npp,code_op "+"\n";
              // FF._CLIPTEXT(V.SELE);
              P.SQLEXECT(V.SELE, AL);
-             boolean tf=P.DOVIEW(AL, " ДАННЫЕ ПО ЗАДАНИЮ "+A.GETVALS(AL1+".taskp")
-                     ,"№ п.п.","Код операции","Название операции","Тип операции","Кол-во деталей","Время начала","Время окончания","Время выполнения","Ид. ячейки отправителя","Ид. ячейки получателя","Статус","Номер  статуса отправителя","Название  статуса отправителя","Номер  статуса получателя","Название  статуса получателя"
-                     ,"npp","code_op","name_op","name_type_op","count_det","time1","time2","time_run","eq_source","eq_target","status_run_name","state_id_source","state_name_source","state_id_target","state_name_target"
-                     ,30,70,463,93,52,133,134,50,50,50,120,50,120,50,120);
+             boolean tf=P.DOVIEW(AL, mopm[opm-1]+" ВЫБЕРИТЕ ОПЕРАЦИЮ.ЗАДАНИЕ "+A.GETVALS(AL1+".taskp")
+                     ,"№ п.п.","Код операции","Название операции","Тип операции","Кол-во деталей","Время начала","Время окончания","Время выполнения","Ид. ячейки отправителя","Ид. ячейки получателя","Статус","Номер  статуса отправителя","Название  статуса отправителя","Номер  статуса получателя","Название  статуса получателя","Ид. записи"
+                     ,"npp","code_op","name_op","name_type_op","count_det","time1","time2","time_run","eq_source","eq_target","status_run_name","state_id_source","state_name_source","state_id_target","state_name_target","id_taskp4"
+                     ,30,70,463,93,52,133,134,50,50,50,120,50,120,50,120,60);
              if ((V.PARAMOT == null || V.PARAMOT[0].equals("F"))) {
                  return;
              }
              code_op=  A.GETVALS(AL+".code_op");
              id_type_op=  A.GETVALN(AL+".id_type_op");
              id_taskp4=  A.GETVALN(AL+".id_taskp4");
-
-             url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/BACK?" ;
-              String in="code=045&id_taskp4="+id_taskp4;
+             url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/" ;
+             if (opm==1) { // перезапустить операцыию
+                 in="BACK?code=045&id_taskp4="+id_taskp4;
+             }
+             if (opm==2) { // завевршить
+                 in="BACK?code=046&id_taskp4="+id_taskp4;
+             }
+             if (opm==3) { // продолжить операцыию
+                 in="kafka?code=R01&id_taskp4="+id_taskp4;
+             }
               String out=P.WEB_GET(url+in,"",""); //http://172.31.1.90:8001/BACK?code=045&id_taskp4=4   закрытие  оапераппции
              P.MESS(out);
              QUERY(G[0]);
