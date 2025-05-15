@@ -116,7 +116,7 @@ public log_taskp() {
            }
          if ("B1".equals(name)) {//ыильтр на задание
              V.SELE = "" ;
-             V.SELE=V.SELE+"SELECT taskp FROM log_taskp GROUP BY taskp ORDER BY taskp DESC ;"+"\n";
+             V.SELE=V.SELE+"SELECT taskp FROM log_taskp GROUP BY taskp LIMIT 20 ORDER BY taskp DESC LIMIT 20 ;"+"\n";
              //if (P.SQLEXECT(V.SELE,"UD")==null) { return ;}
              String[] strm1=P.FILL_ARRAY_FROM_QUERY(V.SELE);
              strm1[0]="ВСЕ ЗАДАНИЯ";
