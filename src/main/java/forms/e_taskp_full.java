@@ -143,7 +143,13 @@ public e_taskp_full() {
              P.SQLEXECT("select taskp_run("+VMES.idConfig+")", "UD");
              QUERY(G[0]);
            }
-       if ("B6".equals(name)) {//лог по заданию
+       //лог по заданию
+       if ("B6".equals(name)) {
+           //V.PARAMTO[0]=A.GETVALS(AL1+".taskp");
+           P.CLOSEFORM("log_taskp");
+           A.CLOSE("log_taskp");
+           P.DOFORM("log_taskp",new String[]{A.GETVALS(AL1+".taskp")});
+/*
            String taskp=A.GETVALS(AL1+".taskp");
            String AL="UD_"+taskp;
            V.SELE = "";
@@ -155,12 +161,14 @@ public e_taskp_full() {
                    ,"id","code_op","name_op","eq_source","eq_target","text","time_run","task_id"
                    ,60,50,250,70,70,250,125,60);
            A.CLOSE(AL);
+*/
            return;
        }
        if ("B0new".equals(name)) {//по операциям
            DEPLOY(AL1);
        }
-         if ("B0".equals(name)) {//показать по операциям
+    //показать по операциям
+         if ("B0".equals(name)) {
              String  WHERE ="";
              WHERE =WHERE +" A.taskp="+A.GETVALSQL(AL1+".taskp") ;
              String AL="UD_TASK_OP";
@@ -179,8 +187,8 @@ public e_taskp_full() {
         }
           String url=A.GETVALS("CONFIG.http_host")+":"+A.GETVALS("CONFIG.port_http")+"/MES_R?" ;
           String taskp=  A.GETVALS(AL1+".taskp");
-
-       if ("B1".equals(name)) {//сервисные функции
+//сервисные функции
+       if ("B1".equals(name)) {
          int opm=  P.MENU(new String[]{"<>Переставить тележку", "<>Закрытие всех заданий для тележек"
                  ,"Изменить автозапуск","Обнулить счетчик выполнений заданий","Изменить фильтр","Задание в паузу","Снять паузу"}, B[1], new Font("Arial", 1, 16));
            if (opm==0) {
@@ -193,7 +201,7 @@ public e_taskp_full() {
              //QUERY_REC(G[0]);
               QUERY(G[0]);
              G[0].SETFOCUS();
-
+             return;
            }
 
           String code_op=  A.GETVALS(AL1+".code_op");
@@ -294,7 +302,8 @@ public e_taskp_full() {
            QUERY(G[0]);
            G[0].SETFOCUS();
            }
-         if ("B5".equals(name)) {//
+         //Инициализировать  и перезапустить задание
+         if ("B5".equals(name)) {
           if (P.MESSYESNO(" Инициализировать  и перезапустить задание "+taskp+" ?")!=0) {
               return ;
           }

@@ -8,7 +8,8 @@ import prg.V;
 public class log_taskp extends Formr {
  private final String AL1="log_taskp";
  public String FILEMEM="log_taskp.mem";
- public String taskp_filtr="";
+ public String taskp_filtr=V.PARAMTO[0]==null?"":V.PARAMTO[0];
+
 
 public log_taskp() {  
     super("log_taskp","Протокол обмена на выполнение тех. операций ",500,300);
@@ -64,6 +65,7 @@ public log_taskp() {
         WHERE=" WHERE "+FF.SUBSTR(WHERE,5);
     }
      SELE="SELECT *  FROM log_taskp "+WHERE+" ORDER BY id DESC LIMIT 9000";
+     setTitle("Протокол обмена на выполнение тех.операций "+(taskp_filtr.equals("")?" ПО ВСЕМ ЗАДАНИЯМ":"по ЗАДАНИЮ:"+taskp_filtr));
      return SELE;
   }
     
@@ -130,7 +132,7 @@ public log_taskp() {
              } else {
                  taskp_filtr=strm1[BAR1-1];
              }
-             setTitle("Протокол обмена на выполнение тех.операций "+strm1[BAR1-1]);
+            // setTitle("Протокол обмена на выполнение тех.операций "+strm1[BAR1-1]);
              QUERY(G[0]);
              G[0].SETFOCUS();
          }
