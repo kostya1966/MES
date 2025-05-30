@@ -344,7 +344,7 @@ public e_taskp_full() {
                 || name.equals("taskp")
                 || name.equals("time_run_op")
                 || name.equals("time_run_op_tr")
-
+                || name.equals("name_op_full")
         )) ){ //по статусам
             int status_run = A.GETVALN( AL1 + ".status_run", row + 1);
             int status_run_tr = A.GETVALN( AL1 + ".status_run_tr", row + 1);
@@ -356,15 +356,21 @@ public e_taskp_full() {
                     || (name.equals("taskp") && (status_run_tr==13 || status_run==13))
                     || (name.equals("time_run_op_tr") && time_run_op_tr_sec>900)
                     || (name.equals("time_run_op") && time_run_op_sec>900)
-
             ) {
                 color = new Color(255, 0, 0);
             }
-            if ((name.equals("status_run_name") && status_run==4) || (name.equals("status_run_tr_name") && status_run_tr==4)   || (name.equals("taskp") && (status_run_tr==4 || status_run==4) )) {
+            if ((name.equals("status_run_name") && status_run==4)
+                    || (name.equals("status_run_tr_name") && status_run_tr==4)
+                    || (name.equals("taskp") && (status_run_tr==4 || status_run==4)
+            )) {
                 color = new Color(0, 255, 0); // желтый
             }
 
-            if ((name.equals("status_run_name") && status_run==0) || (name.equals("status_run_tr_name") && status_run_tr==0)  || (name.equals("taskp") && status_run_tr==0 && status_run==0) ){
+            if ((name.equals("status_run_name") && status_run==0)
+                    || (name.equals("status_run_tr_name") && status_run_tr==0)
+                    || (name.equals("taskp") && status_run_tr==0 && status_run==0)
+                    || (name.equals("name_op_full") && status_run==0  && status_run_tr==0)
+            ){
                color = new Color(255, 255, 0); // желтый
             }
             return color;
