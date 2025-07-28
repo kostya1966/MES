@@ -55,6 +55,10 @@ public class Menu_s extends MenuMain {
         if ((par+".3").equals(key)) {            P.DOFORM("log"); }
         ADDLIST(par+".4", "Протокол сообщения об ошибках");//
         if ((par+".4").equals(key)) {            P.DOFORM("err"); }
+        ADDLIST(par+".5", "Список выполняемых WEB запросов");//
+        if ((par+".5").equals(key)) {            P.DOFORM("s_query"); }
+        ADDLIST(par+".6", "Список ролей авторризации");//
+        if ((par+".6").equals(key)) {            P.DOFORM("s_author_roles"); }
 
         par="4";
         i=0;
