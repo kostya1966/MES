@@ -54,7 +54,7 @@ public log_taskp() {
    @Override
     public  String PREV_QUERY(Gridr GRID) {//Формирование строки запроса
         String SELE="";
-        String WHERE="";
+       String WHERE="";
        if (!taskp_filtr.isEmpty()) { //если ФИЛЬРТ ПО  ЗАДАНИЮ
            WHERE = WHERE + " AND taskp="+taskp_filtr;
        }
