@@ -16,10 +16,10 @@ public class s_query extends Formr {
         //P.WRITE_INFO("Сообщение в инфопанели");
         B[32] = P.addobjB(this, "B32", "Выбрать текущее значение", "Занести значение текущей записи в поле ввода"); //добавляем кнопку выбора текущей записи и закрытия формы
         B[32].setVisible(SPR); // если не справочник-выбора занчит не из поля ввода , значит невидимая
-        B[0] =P.addobjB(this, "B0", "Кнопка 1", "Описание работы кнопки 1");
+        B[0] =P.addobjB(this, "B0", "ЛОГИРОВАНИЕ", "Изменение текущего признака логирования на противоположный");
         B[1] =P.addobjB(this, "B1", "Кнопка 2", "Описание работы кнопки 2");
         G[0] =P.addobjG(this,AL1,1,1,880, 500);
-        B[0].setVisible(false); // при создании кода программно
+        //B[0].setVisible(false); // при создании кода программно
         B[1].setVisible(false); // при создании кода программно
     }
 
@@ -37,9 +37,9 @@ public class s_query extends Formr {
     }
     @Override
     public  void PREV_INITCOLUMN(Gridr GRID) {//Формирование массива для таблицы шапки и колонок , если несколько то по имени таблицы
-        V.CAPTION= new String[]{"Ид.записи","Топик в запросе","Код в запросе code","Метод запроса","Приложение","Адрес клиента","Описание","Время последнего использования","Счетчик использования","Пример запроса","Время ввода","ПК ввода","Признак авторизации"};
-        V.FIELD= new String[]{"id_query","topic","code","method","app","iprem","descr","time_last","count_run","example","date_s","pc_s","author"};
-        V.FSIZE= new int[]{48,78,63,63,105,103,497,100,100,527,100,100,100};
+        V.CAPTION= new String[]{"Ид.записи","Топик в запросе","Код в запросе code","Метод запроса","Приложение","Адрес клиента","Описание","Время последнего использования","Признак авторизации","Признак логирования","Счетчик использования","Пример запроса","Время ввода","ПК ввода"};
+        V.FIELD= new String[]{"id_query","topic","code","method","app","iprem","descr","time_last","author","log","count_run","example","date_s","pc_s"};
+        V.FSIZE= new int[]{48,78,63,63,105,103,497,133,70,69,76,527,100,100};
     }
 
     @Override
@@ -50,7 +50,7 @@ public class s_query extends Formr {
 
     @Override
     public String PREV_QUERY_REC(Gridr GRID) {// для таблиц получение запроса для одиночной записи
-        V.SELE = "SELECT *  FROM s_query WHERE ПОЛЕ-КЛЮЧ=" +A.GETVALSQL(AL1+".ПОЛЕ-КЛЮЧ");// для вызова при редактировании
+        V.SELE = "SELECT *  FROM s_query WHERE id_query=" +A.GETVALSQL(AL1+".id_query");// для вызова при редактировании
         return V.SELE;
     }
 
@@ -83,6 +83,12 @@ public class s_query extends Formr {
     @Override
     public void CLICK_ALL(String name) {//нажатие мышки на объекты формы
         if ("B0".equals(name)) {//Для кнопки BO
+            V.SELE = "" ;
+            V.SELE=V.SELE+"UPDATE s_query SET log=case when log=0 then 1 else 0 end WHERE id_query="+A.GETVALSQL(AL1+".id_query")+ ";\n";
+            if (P.SQLEXECUT(V.SELE)!=true){ return ;}
+            QUERY_REC(G[0]);
+            G[0].SETFOCUS();
+
         }
         if ("B32".equals(name)) {//Для кнопки B32 при вызове как справочник для выбора значений
             V.PARAMOT = new String[]{"OK"};

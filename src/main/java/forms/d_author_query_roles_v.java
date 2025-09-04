@@ -23,11 +23,13 @@ public class d_author_query_roles_v extends Formr {
         //P.WRITE_INFO("Сообщение в инфопанели");
         B[32] = P.addobjB(this, "B32", "Выбрать текущее значение", "Занести значение текущей записи в поле ввода"); //добавляем кнопку выбора текущей записи и закрытия формы
         B[32].setVisible(SPR); // если не справочник-выбора занчит не из поля ввода , значит невидимая
-        B[0] =P.addobjB(this, "B0", " ИЗМЕНИТЬ ДОСТУП ", "Изменение текущего ждоступа на противоположный");
+        B[0] =P.addobjB(this, "B0", " ИЗМЕНИТЬ ДОСТУП ", "Изменение текущего доступа на противоположный");
         B[1] =P.addobjB(this, "B1", "ВЫБРАТЬ РОЛЬ", "Фильтрация по  выбранной роли");
+        B[2] =P.addobjB(this, "B2", "ЛОГИРОВАНИЕ", "Изменение текущего признака логирования на противоположный");
+
         G[0] =P.addobjG(this,AL1,1,1,880, 500);
      //   B[0].setVisible(false); // при создании кода программно
-     //   B[1].setVisible(false); // при создании кода программно
+        B[2].setVisible(false); // при создании кода программно
     }
 
     @Override
@@ -81,7 +83,7 @@ public class d_author_query_roles_v extends Formr {
         }
         locate(B[0],null,V.LOC_LEFT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
         locate(B[1],B[0],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
-        locate(B[32],B[1],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
+        locate(B[2],B[1],V.LOC_RIGHT,0,G[0].SCROLL,V.LOC_DOWN,0) ;
     }
 
     @Override

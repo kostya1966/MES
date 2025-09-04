@@ -33,11 +33,14 @@ public  class MES {
         V.V_BASIC_TABLE = "basic_table"; // список таблиц в базе
         V.V_BASIC_COLUMN = "basic_column"; // список таблиц в базе
         System.setProperty("file.encoding", "UTF-8");
+        // ПОЛЯ ПЕРЕВОДИМЫЕ В BOOLEAN
+        V.BOOLEAN_POLES=new String[]{"s_query.author","s_query.log"};  //
+
         //**********************************************
         V.ARM=8;  //
         V.TITLE = "Сервис для MES-Планировщик ";
-        V.VER = 1.38;
-        V.NVER= V.TITLE + FF.STR(V.VER)+ " от 31.07.2025г.";
+        V.VER = 1.39;
+        V.NVER= V.TITLE + FF.STR(V.VER)+ " от 02.09.2025г.";
         V.VER_INFO=" Разработчик ООО 'Лацит'\n   ";
         V.PROGRAMM = "SERVICES";
         V.VER_CHANGE="";
