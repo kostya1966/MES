@@ -142,7 +142,7 @@ public class d_taskp extends Formr {
         if (GRID.getName().equals(AL0)) {
             V.SELE = "SELECT A.* \n" +
                       "FROM d_taskp1_v A\n" +
-                       " ORDER BY A.date_s DESC,A.taskp DESC";
+                       " ORDER BY A.date_s DESC,A.taskp DESC LIMIT 3000";
         }
         if (GRID.getName().equals(AL1)) {
             WHERE ="";

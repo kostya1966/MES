@@ -28,6 +28,7 @@ public e_taskp_full() {
      B[6] =P.addobjB(this, "B6", "ЛОГ выполнения", "Просмотр лога выполнения ткущего задания на текущий момент времени");
 
         CH[0] = P.addobjCH(this, "CH0", "Текущие");     //
+        CH[0].SETVALUE(true);
         CH[1] = P.addobjCH(this, "CH1", "Фильтр");     //
         CH[2] = P.addobjCH(this, "CH2", "Сегодня");     //
 
